@@ -1,7 +1,7 @@
 {
   "name": "trillion-trajectory",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "The Altitude Diagnostic Suite — front-end + backend contract.",
   "scripts": {
