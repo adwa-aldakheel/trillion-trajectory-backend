@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
+
+/* Right-to-left support for Arabic. The <html dir> is set by LangProvider.
+   Arabic uses IBM Plex Sans Arabic everywhere — including where Latin text
+   would use the Source Serif heading face, which has no Arabic glyphs. */
+[dir="rtl"] {
+  text-align: right;
+  font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif;
+}
+[dir="rtl"] .font-serif,
+[dir="rtl"] .font-sans,
+[dir="rtl"] .font-mono {
+  font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif;
+}
+
+/* A restrained editorial feel for long-form reading (the e-book). */
+.prose-tt p {
+  @apply text-[17px] leading-8 text-ink/90 mb-5;
+}
+
+/* Range sliders styled to match the brand. */
+input[type="range"] {
+  @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-sand;
+  accent-color: #4a33ee;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
