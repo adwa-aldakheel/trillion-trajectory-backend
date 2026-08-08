@@ -116,6 +116,13 @@ export function ResultsPage() {
         ))}
       </div>
 
+      {/* Hub verdict — the aperture is the hinge of the framework; frame the
+          stakes by state (crossed / not-yet-earned / still ahead). */}
+      <HubVerdict
+        state={altitude.level >= 4 ? (diagnosis.hubRealityFail ? "fail" : "pass") : "ahead"}
+        copy={r.hub}
+      />
+
       <div className="mb-6 rounded-2xl border border-sand bg-white p-[26px]">
         <div className="mb-5 flex items-center justify-between">
           <div className="font-serif text-[20px] font-semibold text-ink">{r.positioning}</div>
@@ -268,6 +275,38 @@ function CeilingInput({ label, tip, value, onChange }: { label: string; tip: str
       <div className="mb-1.5 flex items-center gap-1.5 text-xs text-stone" title={tip}>{label}</div>
       <input type="number" value={value} onChange={(e) => onChange(Number(e.target.value) || 0)}
         className="w-full rounded-lg border border-sand px-2.5 py-2.5 text-sm outline-none focus:border-rust" />
+    </div>
+  );
+}
+
+type HubState = "pass" | "fail" | "ahead";
+
+// The aperture (product → hub) is the single highest-value move in the
+// framework. This block states the STAKES of the hub verdict — coloured and
+// worded by state — rather than leaving it as a terse pass/fail chip.
+function HubVerdict({
+  state,
+  copy,
+}: {
+  state: HubState;
+  copy: {
+    eyebrowPass: string; eyebrowFail: string; eyebrowAhead: string;
+    passTitle: string; passBody: string;
+    failTitle: string; failBody: string;
+    aheadTitle: string; aheadBody: string;
+  };
+}) {
+  const variants = {
+    pass: { eyebrow: copy.eyebrowPass, title: copy.passTitle, body: copy.passBody, color: "#00A86B" },
+    fail: { eyebrow: copy.eyebrowFail, title: copy.failTitle, body: copy.failBody, color: "#E5484D" },
+    ahead: { eyebrow: copy.eyebrowAhead, title: copy.aheadTitle, body: copy.aheadBody, color: "#4A33EE" },
+  } as const;
+  const v = variants[state];
+  return (
+    <div className="mb-6 rounded-2xl border p-6" style={{ borderColor: `${v.color}44`, background: `${v.color}0d` }}>
+      <div className="mb-2 text-xs font-bold uppercase tracking-[0.14em]" style={{ color: v.color }}>{v.eyebrow}</div>
+      <div className="mb-2 max-w-3xl font-serif text-[20px] font-semibold leading-snug text-ink">{v.title}</div>
+      <div className="max-w-3xl text-[14px] leading-relaxed text-mud">{v.body}</div>
     </div>
   );
 }

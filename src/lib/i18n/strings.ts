@@ -57,6 +57,13 @@ interface UI {
     ctaTopEyebrow: string; ctaTopTitle: string; ctaTopBody: string; ctaTopButton: string;
     ctaBottomEyebrow: string; ctaBottomTitle: string; ctaBottomBody: string;
     ctaBottomButton: string; ctaBottomNote: string;
+    // The hub-verdict block — the stakes of the three-part hub test, framed by state.
+    hub: {
+      eyebrowPass: string; eyebrowFail: string; eyebrowAhead: string;
+      passTitle: string; passBody: string;
+      failTitle: string; failBody: string;
+      aheadTitle: string; aheadBody: string;
+    };
   };
   consult: {
     eyebrow: string; title: string; sub: string;
@@ -197,6 +204,17 @@ export const I18N: Record<Lang, Strings> = {
         ctaBottomBody: "Book a strategy session with a licensed Altitude Framework consultant. We take your positioning, define your route, and build the 12-month plan that moves you to the next level.",
         ctaBottomButton: "Request a Consultation →",
         ctaBottomNote: "First session is a scoped working session — no obligation.",
+        hub: {
+          eyebrowPass: "The aperture · crossed",
+          eyebrowFail: "The aperture · not yet earned",
+          eyebrowAhead: "The aperture · your highest-value move",
+          passTitle: "You've crossed the aperture most companies never reach.",
+          passBody: "A genuine hub is the hinge of the whole framework — you've stopped being the value and become the layer value passes through. That is what earns Route A's ~12× persistence multiple, and why your ceiling sits where it does. Protect A5 and A7 like the asset they are.",
+          failTitle: "This is the gate between a product and a trillion-dollar layer — and your evidence hasn't cleared it yet.",
+          failBody: "You're positioned as a hub the numbers don't yet support: third parties aren't earning their own revenue through you at scale (A5 and A7 sit below the line). Until they do, your defensible ceiling is a Level 3 product, not a Level 4 layer. Closing A5 and A7 is the single highest-value move on this page.",
+          aheadTitle: "Your next real inflection isn't more sales — it's the aperture.",
+          aheadBody: "The move that changes your economics is turning your product into a layer others transact through: a hub. It is the gate to Level 4 and Route A's ~12× persistence multiple — and the hardest thing in strategy to fake, because it only counts when other companies' revenue would fall if you disappeared tomorrow.",
+        },
       },
       lib: {
         toolLibrary: "Tool library", toolLibrarySub: "Five instruments, diagnose → insight → roadmap.",
@@ -386,6 +404,17 @@ export const I18N: Record<Lang, Strings> = {
         ctaBottomBody: "احجز جلسة استراتيجية مع مستشار مرخَّص في إطار الارتفاع. نأخذ موقعك، ونحدّد مسارك، ونبني خطة الاثني عشر شهرًا التي تنقلك إلى المستوى التالي.",
         ctaBottomButton: "اطلب استشارة ←",
         ctaBottomNote: "الجلسة الأولى جلسة عمل محدّدة النطاق — دون التزام.",
+        hub: {
+          eyebrowPass: "الفتحة · تم عبورها",
+          eyebrowFail: "الفتحة · لم تُكتسب بعد",
+          eyebrowAhead: "الفتحة · خطوتك الأعلى قيمة",
+          passTitle: "لقد عبرت «الفتحة» التي لا تبلغها معظم الشركات.",
+          passBody: "المركز الحقيقي هو محور الإطار كلّه — لم تعد أنت القيمة، بل صرت الطبقة التي تمرّ القيمة عبرها. هذا ما يكسب مُضاعف الاستمرارية لمسار أ (نحو 12×)، وهو ما يضع سقفك حيث هو. احمِ A5 و A7 كأصلٍ ثمين.",
+          failTitle: "هذه هي البوّابة بين المنتج وطبقةٍ بقيمة التريليونات — وأدلّتك لم تجتزها بعد.",
+          failBody: "أنت موضوعٌ كمركز لا تدعمه الأرقام بعد: الأطراف الثالثة لا تكسب إيراداتها الخاصة عبرك بحجمٍ كافٍ (A5 و A7 دون الخط). وحتى يحدث ذلك، فسقفك القابل للدفاع هو منتج عند المستوى 3، لا طبقة عند المستوى 4. ومعالجة A5 و A7 هي الخطوة الأعلى قيمة في هذه الصفحة.",
+          aheadTitle: "انعطافتك الحقيقية القادمة ليست مزيدًا من المبيعات — بل «الفتحة».",
+          aheadBody: "الخطوة التي تغيّر اقتصادياتك هي تحويل منتجك إلى طبقةٍ يتعامل الآخرون عبرها: مركز. إنها البوّابة إلى المستوى 4 ومُضاعف الاستمرارية لمسار أ (نحو 12×) — وأصعب ما يُزيَّف في الاستراتيجية، لأنها لا تُحتسب إلا حين تنهار إيرادات شركاتٍ أخرى لو اختفيت غدًا.",
+        },
       },
       lib: {
         toolLibrary: "مكتبة الأدوات", toolLibrarySub: "خمس أدوات: تشخيص ← رؤية ← خارطة طريق.",
