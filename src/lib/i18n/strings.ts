@@ -64,6 +64,15 @@ interface UI {
       failTitle: string; failBody: string;
       aheadTitle: string; aheadBody: string;
     };
+    // Plain-language explainers so each section is self-explanatory.
+    explain: {
+      altitudeHint: string; abiHint: string; routeHint: string; ceilingHint: string;
+      abiHowTitle: string; abiHowBody: string;
+      radarHint: string;
+      familyIntro: string;
+      familyPositionWhat: string; familyArchitectureWhat: string; familyCompoundingWhat: string;
+      constraintsIntro: string; engineIntro: string;
+    };
   };
   consult: {
     eyebrow: string; title: string; sub: string;
@@ -214,6 +223,21 @@ export const I18N: Record<Lang, Strings> = {
           failBody: "You're positioned as a hub the numbers don't yet support: third parties aren't earning their own revenue through you at scale (A5 and A7 sit below the line). Until they do, your defensible ceiling is a Level 3 product, not a Level 4 layer. Closing A5 and A7 is the single highest-value move on this page.",
           aheadTitle: "Your next real inflection isn't more sales — it's the aperture.",
           aheadBody: "The move that changes your economics is turning your product into a layer others transact through: a hub. It is the gate to Level 4 and Route A's ~12× persistence multiple — and the hardest thing in strategy to fake, because it only counts when other companies' revenue would fall if you disappeared tomorrow.",
+        },
+        explain: {
+          altitudeHint: "WHERE you sit on the six-level pyramid — the highest level your evidence can prove.",
+          abiHint: "HOW STRONG you are at that level: a 0–100 score across the 12 attributes.",
+          routeHint: "The path your position implies to the top — A, B, C, or none locked in yet.",
+          ceilingHint: "What your position could realistically be worth at full potential.",
+          abiHowTitle: "How your ABI is built",
+          abiHowBody: "Your 12 attribute scores (each 0–5) roll up into three families, then into one 0–100 index — weighted Position 40%, Architecture 33%, Compounding 27%, because a defensible position is worth more than either engine alone. Tiers: Base Camp (under 30) · The Climb (30) · Contender (50) · Ascendant (70) · Summit (85+). Altitude tells you where you stand; the ABI tells you how strongly you hold it.",
+          radarHint: "Hover any point to see its attribute and score. The further a point sits from the centre, the stronger that attribute.",
+          familyIntro: "Your 12 attributes group into three families. Each family's average feeds the ABI, and the verdict below is set by that average — a strength at 4.0+, developing from 2.5, the binding drag below that. In a developing family, the single weakest attribute is named as where to start.",
+          familyPositionWhat: "Position (A1–A4) — how defensible your place in the market is: bottleneck control, market pull, reach, capital.",
+          familyArchitectureWhat: "Architecture (A5–A8) — whether you're a layer others build on: hub machinery, distribution, ecosystem, account depth.",
+          familyCompoundingWhat: "Compounding (A9–A12) — whether advantage grows on its own: recurring economics, learning loops, adjacency, narrative.",
+          constraintsIntro: "Your three lowest-scoring attributes — the ceiling on everything else until they move. \"Aim for\" is what a 5/5 looks like; \"Fix\" is the move that gets you there.",
+          engineIntro: "Your three highest-scoring attributes — the strengths carrying you today. Protecting these usually returns more than chasing a new one, because losing a real strength costs more than adding an average one.",
         },
       },
       lib: {
@@ -414,6 +438,21 @@ export const I18N: Record<Lang, Strings> = {
           failBody: "أنت موضوعٌ كمركز لا تدعمه الأرقام بعد: الأطراف الثالثة لا تكسب إيراداتها الخاصة عبرك بحجمٍ كافٍ (A5 و A7 دون الخط). وحتى يحدث ذلك، فسقفك القابل للدفاع هو منتج عند المستوى 3، لا طبقة عند المستوى 4. ومعالجة A5 و A7 هي الخطوة الأعلى قيمة في هذه الصفحة.",
           aheadTitle: "انعطافتك الحقيقية القادمة ليست مزيدًا من المبيعات — بل «الفتحة».",
           aheadBody: "الخطوة التي تغيّر اقتصادياتك هي تحويل منتجك إلى طبقةٍ يتعامل الآخرون عبرها: مركز. إنها البوّابة إلى المستوى 4 ومُضاعف الاستمرارية لمسار أ (نحو 12×) — وأصعب ما يُزيَّف في الاستراتيجية، لأنها لا تُحتسب إلا حين تنهار إيرادات شركاتٍ أخرى لو اختفيت غدًا.",
+        },
+        explain: {
+          altitudeHint: "أين تقف على هرم المستويات الستة — أعلى مستوى تستطيع أدلّتك إثباته.",
+          abiHint: "ما مدى قوّتك عند ذلك المستوى: درجة من 0 إلى 100 عبر السمات الاثنتي عشرة.",
+          routeHint: "المسار الذي يشير إليه موقعك نحو القمّة — أ أو ب أو ج، أو لا شيء بعد.",
+          ceilingHint: "القيمة التي يمكن لموقعك أن يبلغها واقعيًا عند كامل إمكاناته.",
+          abiHowTitle: "كيف يُبنى مؤشّر ABI",
+          abiHowBody: "تتجمّع درجات سماتك الاثنتي عشرة (كلٌّ من 0 إلى 5) في ثلاث عائلات، ثم في مؤشّرٍ واحد من 0 إلى 100 — بأوزان: الموقع 40٪، البنية 33٪، التراكم 27٪، لأن الموقع القابل للدفاع أثمن من أي محرّك بمفرده. الفئات: المخيّم الأساسي (دون 30) · الصعود (30) · المنافِس (50) · الصاعد (70) · القمّة (85+). الارتفاع يخبرك أين تقف؛ ومؤشّر ABI يخبرك بمدى تمسّكك بموقعك.",
+          radarHint: "مرّر المؤشّر على أي نقطة لرؤية سمتها ودرجتها. كلّما ابتعدت النقطة عن المركز كانت تلك السمة أقوى.",
+          familyIntro: "تنتظم سماتك الاثنتا عشرة في ثلاث عائلات. متوسّط كل عائلة يغذّي مؤشّر ABI، والحُكم أدناه يُحدَّد بذلك المتوسّط — قوّة عند 4.0+، قيد التطوّر من 2.5، وقيدٌ مُلزِم دون ذلك. وفي العائلة قيد التطوّر، تُسمّى السمة الأضعف كنقطة البداية.",
+          familyPositionWhat: "الموقع (A1–A4) — مدى قابلية موقعك في السوق للدفاع: التحكّم بالعُقدة، جذب السوق، الانتشار، رأس المال.",
+          familyArchitectureWhat: "البنية (A5–A8) — هل أنت طبقةٌ يبني عليها الآخرون: آليّة المركز، التوزيع، المنظومة، عمق الحساب.",
+          familyCompoundingWhat: "التراكم (A9–A12) — هل تنمو الميزة من تلقاء نفسها: الاقتصاد المتكرّر، حلقات التعلّم، التوسّع الجانبي، السردية.",
+          constraintsIntro: "سماتك الثلاث الأدنى درجةً — وهي سقف كل ما عداها حتى تتحرّك. «استهدِف» يصف ما تبدو عليه الـ 5/5؛ و«الإصلاح» هو الخطوة التي توصلك إليها.",
+          engineIntro: "سماتك الثلاث الأعلى درجةً — وهي القوى التي تحملك اليوم. حمايتها غالبًا تعود بأكثر من مطاردة سمة جديدة، لأن خسارة قوّةٍ حقيقية أغلى من إضافة سمةٍ متوسّطة.",
         },
       },
       lib: {

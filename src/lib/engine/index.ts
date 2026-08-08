@@ -116,6 +116,9 @@ export interface AttrRow {
 
 export interface RadarLabel { code: AttrCode; x: string; y: string }
 export interface RadarLegendItem { code: AttrCode; name: string; score: number; familyColor: string }
+/** One plotted point of the score polygon — enough to draw a hoverable dot
+ *  and a tooltip (code, localized name, score, family colour, x/y). */
+export interface RadarVertex { code: AttrCode; name: string; score: number; color: string; x: number; y: number }
 
 export interface Diagnosis {
   posAvg: number;
@@ -134,6 +137,7 @@ export interface Diagnosis {
   radarPoints: string;
   radarLabels: RadarLabel[];
   radarLegend: RadarLegendItem[];
+  radarVertices: RadarVertex[];
 }
 
 /**
@@ -196,13 +200,25 @@ export function computeDiagnosis(scores: Scores, altitudeLevel: number, ctx: Eng
   const radarLegend: RadarLegendItem[] = ATTR_META.map((a, idx) => ({
     code: a.code, name: ctx.attrMeta[idx].name, score: scores[a.code], familyColor: FAMILY_COLORS[a.family],
   }));
+  const radarVertices: RadarVertex[] = ATTR_META.map((a, idx) => {
+    const angle = ((-90 + idx * 30) * Math.PI) / 180;
+    const r = (scores[a.code] / 5) * maxR;
+    return {
+      code: a.code,
+      name: ctx.attrMeta[idx].name,
+      score: scores[a.code],
+      color: FAMILY_COLORS[a.family],
+      x: +(cx + r * Math.cos(angle)).toFixed(1),
+      y: +(cy + r * Math.sin(angle)).toFixed(1),
+    };
+  });
 
   const tierKey = ttiTier(ttiScore);
   return {
     posAvg, archAvg, compAvg,
     tti: { score: ttiScore, tier: ctx.phrases.tier[tierKey], tierKey },
     control, route, bubbleFlag, decayWatch, hubGate, hubRealityFail,
-    weakest, strongest, radarPoints, radarLabels, radarLegend,
+    weakest, strongest, radarPoints, radarLabels, radarLegend, radarVertices,
   };
 }
 

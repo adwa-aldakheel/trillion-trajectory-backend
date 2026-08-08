@@ -94,18 +94,25 @@ export function ResultsPage() {
         <span className="flex-none rounded-lg bg-rust px-5 py-2.5 text-sm font-semibold text-cream">{r.ctaTopButton}</span>
       </button>
 
-      <div className="mb-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-4 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          { label: r.altitude, value: `L${altitude.level} · ${altitude.name}`, color: "#010126" },
-          { label: r.indexLabel, value: `${diagnosis.tti.score} · ${diagnosis.tti.tier}`, color: "#010126" },
-          { label: r.route, value: diagnosis.route.label, color: diagnosis.route.color },
-          { label: r.ceiling, value: ceiling.display, color: "#010126" },
+          { label: r.altitude, value: `L${altitude.level} · ${altitude.name}`, color: "#010126", hint: r.explain.altitudeHint },
+          { label: r.indexLabel, value: `${diagnosis.tti.score} · ${diagnosis.tti.tier}`, color: "#010126", hint: r.explain.abiHint },
+          { label: r.route, value: diagnosis.route.label, color: diagnosis.route.color, hint: r.explain.routeHint },
+          { label: r.ceiling, value: ceiling.display, color: "#010126", hint: r.explain.ceilingHint },
         ].map((s) => (
           <div key={s.label} className="rounded-[14px] border border-sand bg-white p-[18px]">
             <div className="mb-1.5 text-xs text-stone">{s.label}</div>
-            <div className="text-[20px] font-bold" style={{ color: s.color }}>{s.value}</div>
+            <div className="mb-2 text-[20px] font-bold" style={{ color: s.color }}>{s.value}</div>
+            <div className="text-[11px] leading-[1.45] text-stone/80">{s.hint}</div>
           </div>
         ))}
+      </div>
+
+      {/* How the ABI score is built */}
+      <div className="mb-6 rounded-[14px] border border-sand bg-oat/40 p-4">
+        <div className="mb-1 text-xs font-bold uppercase tracking-[0.1em] text-rust">{r.explain.abiHowTitle}</div>
+        <div className="max-w-3xl text-[13px] leading-[1.55] text-mud">{r.explain.abiHowBody}</div>
       </div>
 
       <div className="mb-6 flex flex-wrap gap-2.5">
@@ -136,7 +143,8 @@ export function ResultsPage() {
         {d.vizMode === "radar" && (
           <>
             <div className="flex justify-center"><Radar diagnosis={diagnosis} /></div>
-            <div className="mt-5 grid gap-x-5 gap-y-2 border-t border-sand pt-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mx-auto mt-1 max-w-md text-center text-[12px] leading-[1.5] text-stone">{r.explain.radarHint}</div>
+            <div className="mt-4 grid gap-x-5 gap-y-2 border-t border-sand pt-4 sm:grid-cols-2 lg:grid-cols-3">
               {diagnosis.radarLegend.map((rl) => (
                 <div key={rl.code} className="flex items-center justify-between text-xs">
                   <span className="mr-1.5 font-bold" style={{ color: rl.familyColor }}>{rl.code}</span>
@@ -176,15 +184,20 @@ export function ResultsPage() {
       </div>
 
       <div className="mb-6 rounded-2xl border border-sand bg-white p-6">
-        <div className="mb-4 font-serif text-[18px] font-semibold text-ink">{r.familyDiagnosis}</div>
+        <div className="mb-1.5 font-serif text-[18px] font-semibold text-ink">{r.familyDiagnosis}</div>
+        <div className="mb-4 max-w-3xl text-[13px] leading-[1.55] text-stone">{r.explain.familyIntro}</div>
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            { label: c.familyLabel.position, color: "#4A33EE", text: narratives.position },
-            { label: c.familyLabel.architecture, color: "#00A86B", text: narratives.architecture },
-            { label: c.familyLabel.compounding, color: "#7A5AF8", text: narratives.compounding },
+            { label: c.familyLabel.position, color: "#4A33EE", text: narratives.position, what: r.explain.familyPositionWhat, avg: diagnosis.posAvg },
+            { label: c.familyLabel.architecture, color: "#00A86B", text: narratives.architecture, what: r.explain.familyArchitectureWhat, avg: diagnosis.archAvg },
+            { label: c.familyLabel.compounding, color: "#7A5AF8", text: narratives.compounding, what: r.explain.familyCompoundingWhat, avg: diagnosis.compAvg },
           ].map((f) => (
             <div key={f.label} style={{ borderTop: `3px solid ${f.color}`, paddingTop: 12 }}>
-              <div className="mb-1.5 text-xs font-bold" style={{ color: f.color }}>{f.label}</div>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <div className="text-xs font-bold" style={{ color: f.color }}>{f.label}</div>
+                <div className="font-mono text-[11px] font-semibold text-ink">{f.avg.toFixed(1)}/5</div>
+              </div>
+              <div className="mb-2 text-[11px] leading-[1.45] text-stone/80">{f.what}</div>
               <div className="text-[13px] leading-[1.55] text-mud">{f.text}</div>
             </div>
           ))}
@@ -194,9 +207,10 @@ export function ResultsPage() {
       <div className="mb-6 grid gap-5 md:grid-cols-2">
         <div className="rounded-2xl border border-sand bg-white p-6">
           <div className="mb-1.5 font-serif text-[18px] font-semibold text-clay">{r.bindingConstraints}</div>
+          <div className="mb-2 text-[12px] leading-[1.5] text-stone">{r.explain.constraintsIntro}</div>
           {diagnosis.weakest.map((g) => (
             <div key={g.code} className="border-t border-oat py-3.5">
-              <div className="mb-1 text-sm font-bold text-ink">{g.code} · {g.name} — {g.score}/5</div>
+              <div className="mb-1 text-sm font-bold text-ink">{g.code} · {g.name} — <span className="font-mono">{g.score}/5</span></div>
               <div className="mb-1.5 text-[13px] leading-[1.5] text-mud">{r.aimFor}: {g.a5}</div>
               <div className="text-[13px] font-medium leading-[1.5] text-clay">{r.fix}: {g.fixAdvice}</div>
             </div>
@@ -204,9 +218,10 @@ export function ResultsPage() {
         </div>
         <div className="rounded-2xl border border-sand bg-white p-6">
           <div className="mb-1.5 font-serif text-[18px] font-semibold text-teal">{r.yourEngine}</div>
+          <div className="mb-2 text-[12px] leading-[1.5] text-stone">{r.explain.engineIntro}</div>
           {diagnosis.strongest.map((g) => (
             <div key={g.code} className="border-t border-oat py-3.5">
-              <div className="mb-1 text-sm font-bold text-ink">{g.code} · {g.name} — {g.score}/5</div>
+              <div className="mb-1 text-sm font-bold text-ink">{g.code} · {g.name} — <span className="font-mono">{g.score}/5</span></div>
               <div className="mb-1.5 text-[13px] leading-[1.5] text-mud">{r.operatingAt}: {g.note}</div>
               <div className="text-[13px] font-medium leading-[1.5] text-teal">{r.retain}: {g.retainAdvice}</div>
             </div>
