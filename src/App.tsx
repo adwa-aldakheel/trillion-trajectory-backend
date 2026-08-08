@@ -29,14 +29,9 @@ export default function App() {
         <Route path="/library" element={<LibraryPage />} />
         <Route path="/ebook" element={<EbookPage />} />
         <Route path="/consult" element={<ConsultPage />} />
-        <Route
-          path="/admin"
-          element={
-            <Protected>
-              <AdminPage />
-            </Protected>
-          }
-        />
+        {/* AdminPage handles its own access states (signed out / not admin /
+            admin), so it renders a clear page instead of silently redirecting. */}
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route
           path="/dashboard"

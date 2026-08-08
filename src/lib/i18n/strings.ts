@@ -81,6 +81,7 @@ interface UI {
   admin: {
     eyebrow: string; title: string; sub: string;
     loading: string; empty: string; denied: string; deniedSub: string;
+    signInTitle: string; signInSub: string; signInCta: string;
     total: string; searchPh: string; allStatuses: string; refresh: string;
     statusNew: string; statusContacted: string; statusScheduled: string; statusClosed: string;
     colWhen: string; contact: string; companyCol: string; objectiveCol: string; briefCol: string;
@@ -291,7 +292,10 @@ export const I18N: Record<Lang, Strings> = {
         loading: "Loading requests…",
         empty: "No consultation requests yet.",
         denied: "Admins only",
-        deniedSub: "This inbox is restricted to ABtaker administrators. Sign in with an admin account to view it.",
+        deniedSub: "You're signed in, but this account isn't an ABtaker administrator. The consultation inbox is restricted to admin accounts.",
+        signInTitle: "Sign in to view the inbox",
+        signInSub: "The consultation inbox is for ABtaker administrators. Sign in with your admin account to continue.",
+        signInCta: "Sign in",
         total: "requests",
         searchPh: "Search name, company, email…",
         allStatuses: "All statuses", refresh: "Refresh",
@@ -477,7 +481,10 @@ export const I18N: Record<Lang, Strings> = {
         loading: "جارٍ تحميل الطلبات…",
         empty: "لا توجد طلبات استشارة بعد.",
         denied: "للمشرفين فقط",
-        deniedSub: "هذا الصندوق مقصور على مشرفي ABtaker. سجّل الدخول بحساب مشرف لعرضه.",
+        deniedSub: "أنت مسجّل الدخول، لكن هذا الحساب ليس حساب مشرف في ABtaker. صندوق طلبات الاستشارة مقصور على حسابات المشرفين.",
+        signInTitle: "سجّل الدخول لعرض الصندوق",
+        signInSub: "صندوق طلبات الاستشارة مخصّص لمشرفي ABtaker. سجّل الدخول بحساب المشرف للمتابعة.",
+        signInCta: "تسجيل الدخول",
         total: "طلب",
         searchPh: "ابحث بالاسم أو الشركة أو البريد…",
         allStatuses: "كل الحالات", refresh: "تحديث",

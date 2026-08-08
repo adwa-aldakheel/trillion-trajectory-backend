@@ -4,6 +4,7 @@ import { backend } from "@/lib/backend";
 import type { ConsultationRequest, ConsultationStatus } from "@/lib/backend/contract";
 import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LangContext";
+import { useUI } from "@/context/UIContext";
 import { isAdmin } from "@/lib/admin";
 
 const STATUS_ORDER: ConsultationStatus[] = ["new", "contacted", "scheduled", "closed"];
@@ -19,6 +20,7 @@ export function AdminPage() {
   const { t } = useLang();
   const a = t.ui.admin;
   const { user, loading: authLoading } = useAuth();
+  const { openAuth } = useUI();
   const admin = isAdmin(user?.email);
 
   const [items, setItems] = useState<ConsultationRequest[] | null>(null);
@@ -66,6 +68,25 @@ export function AdminPage() {
 
   if (authLoading) return null;
 
+  // Not signed in → invite sign-in (no silent redirect).
+  if (!user) {
+    return (
+      <Container className="py-16">
+        <div className="mx-auto max-w-md rounded-2xl border border-sand bg-cream/50 p-8 text-center">
+          <h1 className="mb-2 font-serif text-2xl text-ink">{a.signInTitle}</h1>
+          <p className="mb-5 text-sm text-stone">{a.signInSub}</p>
+          <button
+            onClick={() => openAuth("signin")}
+            className="rounded-lg bg-rust px-6 py-2.5 text-sm font-semibold text-cream hover:bg-rust/90"
+          >
+            {a.signInCta}
+          </button>
+        </div>
+      </Container>
+    );
+  }
+
+  // Signed in but not an admin → explain, don't redirect.
   if (!admin) {
     return (
       <Container className="py-16">
