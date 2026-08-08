@@ -20,12 +20,12 @@ export function Nav() {
           <AbtakerLogo />
         </Link>
 
-        <div className="flex items-center gap-4 sm:gap-7">
-          <Link to="/library" className="hidden text-sm font-medium text-mud hover:text-ink sm:inline">{t.navLibrary}</Link>
-          <Link to="/diagnostic" className="hidden text-sm font-medium text-mud hover:text-ink sm:inline">{t.navDiagnostic}</Link>
-          <Link to="/ebook" className="hidden text-sm font-medium text-mud hover:text-ink sm:inline">{t.navEbook}</Link>
-          <Link to="/consult" className="hidden text-sm font-semibold text-rust hover:text-ink sm:inline">{t.navConsult}</Link>
-          {user && <Link to="/dashboard" className="hidden text-sm font-medium text-mud hover:text-ink sm:inline">{t.navDashboard}</Link>}
+        <div className="flex items-center gap-3.5 md:gap-4 lg:gap-6">
+          <Link to="/library" className="hidden whitespace-nowrap text-sm font-medium text-mud hover:text-ink lg:inline">{t.navLibrary}</Link>
+          <Link to="/diagnostic" className="hidden whitespace-nowrap text-sm font-medium text-mud hover:text-ink lg:inline">{t.navDiagnostic}</Link>
+          <Link to="/ebook" className="hidden whitespace-nowrap text-sm font-medium text-mud hover:text-ink lg:inline">{t.navEbook}</Link>
+          <Link to="/consult" className="hidden whitespace-nowrap text-sm font-semibold text-rust hover:text-ink lg:inline">{t.navConsult}</Link>
+          {user && <Link to="/dashboard" className="hidden whitespace-nowrap text-sm font-medium text-mud hover:text-ink lg:inline">{t.navDashboard}</Link>}
 
           <button
             onClick={toggle}
@@ -36,21 +36,21 @@ export function Nav() {
           </button>
 
           {user ? (
-            <div className="flex items-center gap-3">
-              <span className="hidden text-sm font-semibold text-teal lg:inline">{user.email}</span>
-              <button onClick={() => signOut()} className="text-sm font-medium text-mud hover:text-ink">
+            <div className="flex items-center gap-3.5">
+              <span className="hidden whitespace-nowrap text-sm font-semibold text-teal 2xl:inline">{user.email}</span>
+              <button onClick={() => signOut()} className="whitespace-nowrap text-sm font-medium text-mud hover:text-ink">
                 {t.signOut}
               </button>
             </div>
           ) : (
-            <button onClick={() => openAuth("signin")} className="text-sm font-medium text-mud hover:text-ink">
+            <button onClick={() => openAuth("signin")} className="whitespace-nowrap text-sm font-medium text-mud hover:text-ink">
               {t.signIn}
             </button>
           )}
 
           <button
             onClick={() => navigate("/diagnostic")}
-            className="rounded-lg bg-rust px-5 py-2.5 text-sm font-semibold text-cream hover:bg-rust/90"
+            className="whitespace-nowrap rounded-lg bg-rust px-5 py-2.5 text-sm font-semibold text-cream hover:bg-rust/90"
           >
             {t.startCta}
           </button>

@@ -24,9 +24,12 @@ export default {
         cream: "#F4F5FA", // light text / surfaces on dark
       },
       fontFamily: {
-        sans: ["IBM Plex Sans", "system-ui", "-apple-system", "sans-serif"],
-        serif: ["Source Serif 4", "Georgia", "serif"],
-        mono: ["IBM Plex Mono", "ui-monospace", "monospace"],
+        // Family names with spaces/digits MUST be quoted in the emitted CSS —
+        // e.g. `Source Serif 4` unquoted is invalid (a bare `4` isn't a valid
+        // identifier), which makes the browser drop the whole declaration.
+        sans: ['"Work Sans"', "system-ui", "-apple-system", "sans-serif"],
+        serif: ['"Source Serif 4"', "Georgia", "serif"],
+        mono: ['"DM Mono"', "ui-monospace", "monospace"],
       },
       maxWidth: { content: "1180px" },
     },

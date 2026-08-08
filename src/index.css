@@ -21,12 +21,12 @@ body {
    would use the Source Serif heading face, which has no Arabic glyphs. */
 [dir="rtl"] {
   text-align: right;
-  font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Work Sans", sans-serif;
 }
 [dir="rtl"] .font-serif,
 [dir="rtl"] .font-sans,
 [dir="rtl"] .font-mono {
-  font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Work Sans", sans-serif;
 }
 
 /* A restrained editorial feel for long-form reading (the e-book). */
