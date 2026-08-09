@@ -103,7 +103,7 @@ export function HomePage() {
       <section className="pb-16">
         <h2 className="mb-1.5 font-serif text-[28px] font-semibold text-ink">{h.instrumentsTitle}</h2>
         <p className="mb-7 text-[15px] text-mud">{h.instrumentsSub}</p>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {c.instruments.map((tool) => (
             <button
               key={tool.id}
@@ -119,16 +119,19 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── Sixteen companies ────────────────────────────── */}
+      {/* ── Case studies ─────────────────────────────────── */}
       <section className="pb-16">
-        <h2 className="mb-6 font-serif text-[28px] font-semibold text-ink">{h.companiesTitle}</h2>
+        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="font-serif text-[28px] font-semibold text-ink">{h.companiesTitle}</h2>
+          <button onClick={() => navigate("/library")} className="text-[14px] font-semibold text-rust hover:underline">{h.companiesLink}</button>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {c.caseStudies.slice(0, 4).map((cs) => (
-            <div key={cs.id} className="rounded-[14px] border border-sand bg-white p-5">
+            <button key={cs.id} onClick={() => navigate("/library")} className="rounded-[14px] border border-sand bg-white p-5 text-left transition hover:border-ink/30">
               <div className="mb-1.5 font-serif text-[17px] font-bold text-ink">{cs.name}</div>
               <div className="mb-2.5 text-[11px] font-bold" style={{ color: cs.color }}>{cs.routeLabel}</div>
               <div className="text-[13px] leading-[1.5] text-mud">{cs.blurb}</div>
-            </div>
+            </button>
           ))}
         </div>
       </section>
@@ -136,15 +139,22 @@ export function HomePage() {
       {/* ── What is ABtaker ──────────────────────────────── */}
       <section className="pb-16">
         <div className="overflow-hidden rounded-[20px] bg-ink px-8 py-14 sm:px-14">
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <div>
               <span className="mb-5 inline-block rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-gold">
                 {h.aboutEyebrow}
               </span>
               <h2 className="mb-5 font-serif text-[32px] font-semibold leading-[1.12] text-paper sm:text-[40px]">{h.aboutHeadline}</h2>
               <p className="mb-4 max-w-[560px] text-[16px] leading-[1.7] text-wheat">{h.aboutP1}</p>
-              <p className="max-w-[560px] text-[16px] leading-[1.7] text-wheat">{h.aboutP2}</p>
+              <p className="mb-6 max-w-[560px] text-[16px] leading-[1.7] text-wheat">{h.aboutP2}</p>
+
+              {/* The naming story */}
+              <div className="max-w-[560px] rounded-xl bg-white/[0.04] p-5" style={{ borderInlineStart: "3px solid #F2C94C" }}>
+                <div className="mb-2 text-[13px] font-bold uppercase tracking-[0.08em] text-gold">{h.nameTitle}</div>
+                <p className="text-[15px] leading-[1.7] text-wheat">{h.nameBody}</p>
+              </div>
             </div>
+
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-7">
               <div className="mb-2 font-serif text-[22px] font-semibold text-paper">{h.academyTitle}</div>
               <p className="mb-5 text-[14px] leading-[1.6] text-wheat">{h.academyBody}</p>
@@ -152,6 +162,24 @@ export function HomePage() {
                 {h.academyCta}
               </button>
               <p className="mt-3 text-center text-[12px] text-wheat/70">{h.academyNote}</p>
+            </div>
+          </div>
+
+          {/* What ABtaker gives you */}
+          <div className="mt-12 border-t border-white/10 pt-10">
+            <div className="mb-6 font-serif text-[24px] font-semibold text-paper">{h.offersTitle}</div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { title: h.offer1Title, body: h.offer1Body, onClick: () => navigate("/library") },
+                { title: h.offer2Title, body: h.offer2Body, onClick: () => navigate("/diagnostic") },
+                { title: h.offer3Title, body: h.offer3Body, onClick: () => openAuth("signup") },
+                { title: h.offer4Title, body: h.offer4Body, onClick: () => navigate("/consult") },
+              ].map((o) => (
+                <button key={o.title} onClick={o.onClick} className="rounded-xl border border-white/10 bg-white/[0.04] p-5 text-left transition hover:border-gold/40 hover:bg-white/[0.07]">
+                  <div className="mb-2 font-serif text-[16px] font-semibold text-gold">{o.title}</div>
+                  <div className="text-[13.5px] leading-[1.6] text-wheat">{o.body}</div>
+                </button>
+              ))}
             </div>
           </div>
         </div>

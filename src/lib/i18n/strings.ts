@@ -35,6 +35,12 @@ interface UI {
     instrumentsTitle: string; instrumentsSub: string;
     companiesTitle: string;
     aboutEyebrow: string; aboutHeadline: string; aboutP1: string; aboutP2: string;
+    // The naming story + what ABtaker offers.
+    nameTitle: string; nameBody: string;
+    offersTitle: string;
+    offer1Title: string; offer1Body: string; offer2Title: string; offer2Body: string;
+    offer3Title: string; offer3Body: string; offer4Title: string; offer4Body: string;
+    companiesLink: string;
     academyTitle: string; academyBody: string; academyCta: string; academyNote: string;
     ctaText: string; ctaButton: string;
   };
@@ -210,7 +216,7 @@ export const I18N: Record<Lang, Strings> = {
     startCta: "Start Diagnostic",
     eyebrow: "THE ALTITUDE DIAGNOSTIC SUITE",
     heroHeadline: "Winning your level isn’t the prize. Becoming the level everyone else competes on is.",
-    heroSub: "Five linked instruments that read your position from evidence, tell you plainly where you stand and why, and hand you the one decision that raises your altitude.",
+    heroSub: "Eight linked instruments that read your position from evidence, tell you plainly where you stand and why, and hand you the one decision that raises your altitude.",
     heroCta1: "Take the free Altitude Locator",
     heroCta2: "Explore the tool library",
     ui: {
@@ -224,13 +230,25 @@ export const I18N: Record<Lang, Strings> = {
         routeAName: "ROUTE A · ORCHESTRATION", routeABody: "Climb the levels: product → hub → ecosystem → infrastructure. Persistent, ~12x revenue multiple.",
         routeBName: "ROUTE B · CONSTRAINT", routeBBody: "Own a scarce node at maximum control. Magnificent margins, but cyclical — re-earn it every decade.",
         routeCName: "ROUTE C · AGGREGATION", routeCBody: "Compound capital across businesses, own no layer. Durable, but multiple-capped at ~3x.",
-        instrumentsTitle: "Five instruments, worked in order",
-        instrumentsSub: "Everything recalculates live as you answer — your Dashboard is the payoff.",
-        companiesTitle: "Sixteen companies. Three routes.",
+        instrumentsTitle: "Eight instruments, worked in order",
+        instrumentsSub: "Everything recalculates live as you answer — your Blueprint is the payoff.",
+        companiesTitle: "Ninety companies. Three routes.",
+        companiesLink: "See all 90 case studies →",
         aboutEyebrow: "What is ABtaker",
         aboutHeadline: "A framework design system for the age of AI — where trillions are the new billions.",
         aboutP1: "The unit of ambition has changed. A decade ago the summit was a billion-dollar company; today sixteen companies have crossed a trillion, and the architecture that gets a business there has been quietly rewritten. ABtaker is the design system for that new terrain.",
         aboutP2: "We take the updated understanding of business architecture — altitude, control, the aperture that turns a product into a layer — and turn it into instruments any operator can use to read exactly where they stand and make the one move that raises them. Built for a fast-moving world, so your strategy keeps pace with it.",
+        nameTitle: "Why the name ABtaker?",
+        nameBody: "In an age where shipping a product is faster than ever, genuine and durable competitive advantage is harder than ever — and it no longer lives in the product. It lives in business-model engineering. To model a business that lasts, great founders and executives must master their value chain and the twelve attributes we have diagnosed inside the world's trillion-dollar companies. ABtaker is a play on A/B: don't just run the test — take it, make it yours, and turn it into the architecture that sustains your growth and builds the next billion-to-trillion company.",
+        offersTitle: "What ABtaker gives you",
+        offer1Title: "90 diagnosed case studies",
+        offer1Body: "A casebank of ninety companies — listed and venture, triumphs and cautionary tales — each read against the framework: the business, the decisive moment, the verdict, and its 12-attribute scorecard.",
+        offer2Title: "A free diagnostic suite",
+        offer2Body: "The full eight-instrument Altitude Diagnostic Suite, free — built on our licensed framework, the Altitude Framework — so you can read exactly where you stand and what to do next.",
+        offer3Title: "Become a licensed practitioner",
+        offer3Body: "Train and get licensed to apply the Altitude Framework as a professional — to sharpen your own business, or to diagnose and advise others.",
+        offer4Title: "Book a 1-on-1 consultation",
+        offer4Body: "Work your diagnosis directly with a licensed Altitude consultant, and leave with the specific moves that raise your altitude.",
         academyTitle: "Join the ABtaker Academy",
         academyBody: "Join the waitlist to be among the first licensed to apply the ABtaker frameworks — with the full diagnostic suite, the book, and the tools to teach them inside your own organisation.",
         academyCta: "Join the ABtaker Academy waitlist →",
@@ -529,7 +547,7 @@ export const I18N: Record<Lang, Strings> = {
     startCta: "ابدأ التشخيص",
     eyebrow: "مجموعة تشخيص الارتفاع",
     heroHeadline: "الفوز بمستواك ليس الجائزة. أن تصبح المستوى الذي يتنافس عليه الجميع هو الجائزة.",
-    heroSub: "خمس أدوات مترابطة تقرأ موقعك من الأدلة، وتخبرك بوضوح أين تقف ولماذا، وتمنحك القرار الوحيد الذي يرفع ارتفاعك.",
+    heroSub: "ثماني أدوات مترابطة تقرأ موقعك من الأدلة، وتخبرك بوضوح أين تقف ولماذا، وتمنحك القرار الوحيد الذي يرفع ارتفاعك.",
     heroCta1: "ابدأ محدّد الارتفاع مجانًا",
     heroCta2: "استكشف مكتبة الأدوات",
     ui: {
@@ -543,13 +561,25 @@ export const I18N: Record<Lang, Strings> = {
         routeAName: "المسار أ · التنسيق", routeABody: "اصعد المستويات: منتج ← مركز ← منظومة ← بنية تحتية. مستمرّ، بمُضاعف إيرادات نحو 12×.",
         routeBName: "المسار ب · التحكّم بالعُقدة", routeBBody: "امتلك عُقدة نادرة بأقصى تحكّم. هوامش رائعة، لكنها دوريّة — تُكتسب من جديد كل عقد.",
         routeCName: "المسار ج · التجميع", routeCBody: "راكِم رأس المال عبر الأعمال دون امتلاك أي طبقة. متين، لكن مُضاعفه مُقيَّد عند نحو 3×.",
-        instrumentsTitle: "خمس أدوات، تُستخدم بالترتيب",
-        instrumentsSub: "كل شيء يُعاد حسابه فورًا وأنت تجيب — ولوحتك هي المكافأة.",
-        companiesTitle: "ست عشرة شركة. ثلاثة مسارات.",
+        instrumentsTitle: "ثماني أدوات، تُستخدم بالترتيب",
+        instrumentsSub: "كل شيء يُعاد حسابه فورًا وأنت تجيب — ومخطّطك هو المكافأة.",
+        companiesTitle: "تسعون شركة. ثلاثة مسارات.",
+        companiesLink: "اطّلع على دراسات الحالة التسعين ←",
         aboutEyebrow: "ما هو ABtaker",
         aboutHeadline: "نظام تصميم أُطُر لعصر الذكاء الاصطناعي — حيث صارت التريليونات هي المليارات الجديدة.",
         aboutP1: "لقد تغيّرت وحدة الطموح. قبل عقد كانت القمّة شركة بمليار دولار؛ أمّا اليوم فقد تجاوزت ست عشرة شركة حاجز التريليون، وأُعيدت كتابة البنية التي تُوصل الأعمال إلى هناك بهدوء. وABtaker هو نظام التصميم لهذه التضاريس الجديدة.",
         aboutP2: "نأخذ الفهم المُحدَّث لبنية الأعمال — الارتفاع، والتحكّم، و«الفتحة» التي تحوّل المنتج إلى طبقة — ونحوّله إلى أدوات يستطيع أي قائد استخدامها ليقرأ موقعه بدقّة ويتّخذ الخطوة الوحيدة التي ترفعه. مصمَّم لعالمٍ سريع الإيقاع، كي تواكب استراتيجيتك سرعته.",
+        nameTitle: "لماذا سمّيناه ABtaker؟",
+        nameBody: "في عصرٍ صار فيه إطلاق المنتج أسرع من أي وقت، صارت الميزة التنافسية الحقيقية والمُستدامة أصعب من أي وقت — ولم تعد تكمن في المنتج، بل في هندسة نموذج العمل. ولكي يُصمّم القادةُ والمؤسسون البارعون أعمالًا تدوم، عليهم إتقان سلسلة قيمتهم والسمات الاثنتي عشرة التي شخّصناها داخل شركات التريليون في العالم. وABtaker تلاعبٌ على A/B: لا تكتفِ بإجراء الاختبار — بل خُذه، واجعله لك، وحوّله إلى البنية التي تُديم نموّك وتبني الشركة التالية من المليار إلى التريليون.",
+        offersTitle: "ما الذي يمنحك إياه ABtaker",
+        offer1Title: "٩٠ دراسة حالة مُشخَّصة",
+        offer1Body: "مكتبة حالاتٍ من تسعين شركة — مُدرَجة ومغامِرة، انتصاراتٍ وحالاتٍ تحذيريّة — كلٌّ منها مقروءةٌ مقابل الإطار: النشاط، واللحظة الحاسمة، والحُكم، وبطاقة سماتها الاثنتَي عشرة.",
+        offer2Title: "أداة تشخيص مجّانية",
+        offer2Body: "مجموعة تشخيص الارتفاع كاملةً بأدواتها الثماني، مجّانًا — مبنيّةً على إطارنا المُرخَّص، إطار الارتفاع — لتقرأ بالضبط أين تقف وما خطوتك التالية.",
+        offer3Title: "كُن ممارسًا مُرخَّصًا",
+        offer3Body: "تدرّب واحصل على ترخيصٍ لتطبيق إطار الارتفاع باحترافية — لتطوير عملك، أو لتشخيص الآخرين وإرشادهم.",
+        offer4Title: "احجز استشارةً فرديّة",
+        offer4Body: "اعمل على تشخيصك مباشرةً مع مستشار ارتفاعٍ مُرخَّص، واخرج بالخطوات المحدّدة التي ترفع ارتفاعك.",
         academyTitle: "انضمّ إلى أكاديمية ABtaker",
         academyBody: "انضمّ إلى قائمة الانتظار لتكون من أوائل المرخَّص لهم بتطبيق أُطُر ABtaker — مع مجموعة التشخيص الكاملة، والكتاب، وأدوات تدريسها داخل مؤسستك.",
         academyCta: "انضمّ إلى قائمة انتظار أكاديمية ABtaker ←",
