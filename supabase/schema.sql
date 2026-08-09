@@ -22,10 +22,21 @@ create table if not exists public.diagnostics (
   scores        jsonb not null default '{}'::jsonb,
   ceiling_pool  numeric not null default 50,
   ceiling_share numeric not null default 8,
+  -- Route Studio + Ceiling v2 selections (added with the v2 diagnostic suite).
+  industry_id    text,
+  ambition_b     numeric not null default 50,
+  chosen_route   text not null default 'A',
+  gate3_evidence boolean not null default false,
   language      text not null default 'en',
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now()
 );
+
+-- Idempotent migration for databases created before the v2 suite.
+alter table public.diagnostics add column if not exists industry_id    text;
+alter table public.diagnostics add column if not exists ambition_b     numeric not null default 50;
+alter table public.diagnostics add column if not exists chosen_route   text not null default 'A';
+alter table public.diagnostics add column if not exists gate3_evidence boolean not null default false;
 
 -- Fast lookups of "my diagnostics, newest first".
 create index if not exists diagnostics_user_updated_idx

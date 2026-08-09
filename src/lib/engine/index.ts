@@ -12,6 +12,9 @@ import {
 import type { Scores } from "@/lib/data/cases";
 import { getPhrases, type Phrases } from "@/lib/i18n/phrases";
 
+// Route Studio, Shadow Match and Ceiling v2 live in a sibling module.
+export * from "./studio";
+
 // Everything the engine needs to emit LOCALIZED output. A component passes
 // its current-language content here (see useContent); tests use the default.
 export interface EngineCtx {

@@ -4,6 +4,7 @@ import type { DiagnosticInput, Result, SavedDiagnostic } from "@/lib/backend/con
 import { DEFAULT_LOCATOR, DEFAULT_SCORES, type LocatorState } from "@/lib/engine";
 import type { Scores } from "@/lib/data/cases";
 import type { AttrCode, LocatorCode } from "@/lib/data/framework";
+import type { RoutePlayId } from "@/lib/data/routes";
 import { useLang } from "./LangContext";
 
 export type VizMode = "radar" | "ladder" | "matrix";
@@ -23,6 +24,11 @@ interface DiagnosticContextValue {
   scores: Scores;
   ceilingPool: number;
   ceilingShare: number;
+  // Route Studio + Ceiling v2 selections.
+  industryId: string;
+  ambitionB: number;
+  chosenRoute: RoutePlayId;
+  gate3Evidence: boolean;
   vizMode: VizMode;
 
   setTitle: (v: string) => void;
@@ -32,6 +38,10 @@ interface DiagnosticContextValue {
   setScore: (code: AttrCode, value: number) => void;
   setCeilingPool: (v: number) => void;
   setCeilingShare: (v: number) => void;
+  setIndustryId: (v: string) => void;
+  setAmbitionB: (v: number) => void;
+  setChosenRoute: (v: RoutePlayId) => void;
+  setGate3Evidence: (v: boolean) => void;
   setVizMode: (m: VizMode) => void;
 
   reset: () => void;
@@ -51,6 +61,10 @@ export function DiagnosticProvider({ children }: { children: ReactNode }) {
   const [scores, setScores] = useState<Scores>({ ...DEFAULT_SCORES });
   const [ceilingPool, setCeilingPool] = useState(50);
   const [ceilingShare, setCeilingShare] = useState(8);
+  const [industryId, setIndustryId] = useState("");
+  const [ambitionB, setAmbitionB] = useState(0); // $B; 0 = not yet entered (input is in $M)
+  const [chosenRoute, setChosenRoute] = useState<RoutePlayId>("A");
+  const [gate3Evidence, setGate3Evidence] = useState(false);
   const [vizMode, setVizMode] = useState<VizMode>("radar");
 
   const value = useMemo<DiagnosticContextValue>(() => {
@@ -62,16 +76,21 @@ export function DiagnosticProvider({ children }: { children: ReactNode }) {
       scores,
       ceilingPool,
       ceilingShare,
+      industryId,
+      ambitionB,
+      chosenRoute,
+      gate3Evidence,
       language: lang,
     });
 
     return {
-      id, title, companyName, locator, locatorEvidence, scores, ceilingPool, ceilingShare, vizMode,
+      id, title, companyName, locator, locatorEvidence, scores, ceilingPool, ceilingShare,
+      industryId, ambitionB, chosenRoute, gate3Evidence, vizMode,
       setTitle, setCompanyName,
       setLocator: (code, val) => setLocatorState((s) => ({ ...s, [code]: val })),
       setLocatorEvidence: (code, val) => setEvidence((s) => ({ ...s, [code]: val })),
       setScore: (code, val) => setScores((s) => ({ ...s, [code]: val })),
-      setCeilingPool, setCeilingShare, setVizMode,
+      setCeilingPool, setCeilingShare, setIndustryId, setAmbitionB, setChosenRoute, setGate3Evidence, setVizMode,
       reset: () => {
         setId(null);
         setTitle("Untitled diagnostic");
@@ -81,6 +100,10 @@ export function DiagnosticProvider({ children }: { children: ReactNode }) {
         setScores({ ...DEFAULT_SCORES });
         setCeilingPool(50);
         setCeilingShare(8);
+        setIndustryId("");
+        setAmbitionB(0);
+        setChosenRoute("A");
+        setGate3Evidence(false);
       },
       loadSaved: (d) => {
         setId(d.id);
@@ -91,6 +114,11 @@ export function DiagnosticProvider({ children }: { children: ReactNode }) {
         setScores(d.scores);
         setCeilingPool(d.ceilingPool);
         setCeilingShare(d.ceilingShare);
+        // Tolerate diagnostics saved before the v2 fields existed.
+        setIndustryId(d.industryId ?? "");
+        setAmbitionB(d.ambitionB ?? 50);
+        setChosenRoute(d.chosenRoute ?? "A");
+        setGate3Evidence(d.gate3Evidence ?? false);
       },
       save: async () => {
         const input = currentInput();
@@ -101,7 +129,8 @@ export function DiagnosticProvider({ children }: { children: ReactNode }) {
         return res;
       },
     };
-  }, [id, title, companyName, locator, locatorEvidence, scores, ceilingPool, ceilingShare, vizMode, lang]);
+  }, [id, title, companyName, locator, locatorEvidence, scores, ceilingPool, ceilingShare,
+      industryId, ambitionB, chosenRoute, gate3Evidence, vizMode, lang]);
 
   return <DiagnosticContext.Provider value={value}>{children}</DiagnosticContext.Provider>;
 }

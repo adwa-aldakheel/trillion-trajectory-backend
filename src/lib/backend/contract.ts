@@ -17,6 +17,7 @@
 import type { Scores } from "@/lib/data/cases";
 import type { LocatorState } from "@/lib/engine";
 import type { LocatorCode } from "@/lib/data/framework";
+import type { RoutePlayId } from "@/lib/data/routes";
 import type { Lang } from "@/lib/i18n/strings";
 
 // ── Accounts ─────────────────────────────────────────────────
@@ -73,6 +74,15 @@ export interface DiagnosticInput {
   scores: Scores;
   ceilingPool: number;
   ceilingShare: number;
+  // ── Route Studio + Ceiling v2 selections ("two selections, no typed numbers") ──
+  /** Chosen Atlas industry id for the Ceiling Test; "" until the user picks one. */
+  industryId: string;
+  /** Target value ($B) the ceiling verdict is computed against — the user's ambition. */
+  ambitionB: number;
+  /** The route management commits to build in the Route Studio. */
+  chosenRoute: RoutePlayId;
+  /** Gate 3 evidence: a named third party earns real revenue through the layer. */
+  gate3Evidence: boolean;
   language: Lang;
 }
 

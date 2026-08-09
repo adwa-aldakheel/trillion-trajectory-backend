@@ -38,6 +38,17 @@ import {
   CHAPTERS_AR, WORKBOOKS_AR, GLOSSARY_AR, READING_LIST_AR,
 } from "@/lib/data/ebook.ar";
 
+// ── v2 suite: Route Studio, Industry Atlas, Casebank ──────────
+import {
+  ROUTE_PLAYS, DIAGNOSED_NOTE, ROUTE_GATE_LABELS, ROUTE_MOVES,
+  type RoutePlay, type RoutePlayId, type GateLabel,
+} from "@/lib/data/routes";
+import {
+  ROUTE_PLAYS_AR, DIAGNOSED_NOTE_AR, ROUTE_GATE_LABELS_AR, ROUTE_MOVES_AR,
+} from "@/lib/data/routes.ar";
+import { INDUSTRY_ATLAS, type AtlasIndustry } from "@/lib/data/atlas";
+import { CASEBANK, type CasebankEntry } from "@/lib/data/casebank";
+
 export interface ContentBundle {
   levels: Level[];
   attrMeta: AttrMeta[];
@@ -60,6 +71,14 @@ export interface ContentBundle {
   workbooks: Workbook[];
   glossary: GlossaryTerm[];
   readingList: Reading[];
+  // v2 suite. Route content is localized; the Atlas and Casebank data are
+  // English-only for now (translated in a later pass) per the chosen scope.
+  routePlays: Record<RoutePlayId, RoutePlay>;
+  diagnosedNote: Record<"none" | "bubble", string>;
+  gateLabels: [GateLabel, GateLabel, GateLabel];
+  routeMoves: Record<AttrCode, string>;
+  atlas: AtlasIndustry[];
+  casebank: CasebankEntry[];
   phrases: Phrases;
 }
 
@@ -70,6 +89,8 @@ const EN_BUNDLE: ContentBundle = {
   apertureTimeline: APERTURE_TIMELINE, caseDeep: CASE_DEEP, caseBrief: CASE_BRIEF,
   fallenGiants: FALLEN_GIANTS, ascendants: ASCENDANTS,
   chapters: CHAPTERS, workbooks: WORKBOOKS, glossary: GLOSSARY, readingList: READING_LIST,
+  routePlays: ROUTE_PLAYS, diagnosedNote: DIAGNOSED_NOTE, gateLabels: ROUTE_GATE_LABELS, routeMoves: ROUTE_MOVES,
+  atlas: INDUSTRY_ATLAS, casebank: CASEBANK,
   phrases: getPhrases("en"),
 };
 
@@ -80,6 +101,9 @@ const AR_BUNDLE: ContentBundle = {
   apertureTimeline: APERTURE_TIMELINE_AR, caseDeep: CASE_DEEP_AR, caseBrief: CASE_BRIEF_AR,
   fallenGiants: FALLEN_GIANTS_AR, ascendants: ASCENDANTS_AR,
   chapters: CHAPTERS_AR, workbooks: WORKBOOKS_AR, glossary: GLOSSARY_AR, readingList: READING_LIST_AR,
+  // Route content is Arabic; Atlas + Casebank reuse the English data for now.
+  routePlays: ROUTE_PLAYS_AR, diagnosedNote: DIAGNOSED_NOTE_AR, gateLabels: ROUTE_GATE_LABELS_AR, routeMoves: ROUTE_MOVES_AR,
+  atlas: INDUSTRY_ATLAS, casebank: CASEBANK,
   phrases: getPhrases("ar"),
 };
 

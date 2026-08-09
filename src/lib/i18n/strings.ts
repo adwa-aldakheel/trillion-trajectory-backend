@@ -73,6 +73,57 @@ interface UI {
       familyPositionWhat: string; familyArchitectureWhat: string; familyCompoundingWhat: string;
       constraintsIntro: string; engineIntro: string;
     };
+    // The v2 diagnostic suite: Route Studio, Ceiling v2, Shadow Match, Blueprint.
+    v2: {
+      studio: {
+        title: string; intro: string;
+        diagnosed: string; bestFit: string; fit: string; recNote: string;
+        chosen: string; chosenMatch: string; chosenDiffers: string; changeRoute: string;
+        activated: string; building: string; activatedWord: string; gatesOf: string;
+        gate3: string; gate3Hint: string;
+        cardTitle: string; killLabel: string; killNote: string; designRule: string;
+        card: {
+          objective: string; asset: string; relationship: string; model: string;
+          proof: string; risk: string; milestone: string;
+        };
+      };
+      ceiling: {
+        title: string; intro: string;
+        industry: string; industryPh: string; ambition: string; ambitionHint: string; ambitionExample: string;
+        verdictPrompt: string;
+        atlasTitle: string; pool: string; poolHint: string; chain: string; topLayer: string;
+        leaders: string; exemplars: string;
+        owned: string; ownedSub: string; access: string; accessHint: string;
+        slice: string; sliceHint: string; multiple: string; multipleHint: string; ownedCeiling: string;
+        conditional: string; conditionalSub: string; conditionalCeiling: string;
+        gap: string; gapHint: string; missingPrefix: string; missingNone: string;
+        verdict: string; ownV: string; ownBody: string; buildV: string; buildBody: string;
+        repV: string; repBody: string; method: string;
+      };
+      shadows: {
+        title: string; intro: string; nearestSuccess: string; nearestCaution: string;
+        distance: string; alt: string; abi: string; route: string; seeAll: string;
+        distanceExplain: string; distanceMax: string; clickHint: string;
+        studyBusiness: string; studyDecisive: string; studyVerdict: string;
+        studyScorecard: string; studyThisCompany: string; studyYou: string; studyClose: string;
+      };
+      blueprint: {
+        title: string; intro: string;
+        s1: string; s2: string; s3: string; s4: string; s5: string; s6: string;
+        standAt: string; index: string; diagRoute: string; chosenRoute: string; status: string;
+        inIndustry: string; topValue: string; leadersMax: string; youScore: string; and: string; gapHere: string;
+        nearestShape: string; shapeSuccess: string; shapeCaution: string; shapeNote: string;
+        ceilOwn: string; ceilCond: string; ceilGap: string; ceilVerdict: string;
+        flagsBubble: string; flagsDecay: string; flagsRoute: string; clear: string; raised: string;
+        kill: string; cadence: string;
+      };
+      roadmap: {
+        title: string; intro: string; buildingRoute: string;
+        questionsTitle: string; milestonesTitle: string;
+        d90: string; d180: string; d365: string;
+        killInForce: string; reviewNote: string;
+      };
+    };
   };
   consult: {
     eyebrow: string; title: string; sub: string;
@@ -238,6 +289,103 @@ export const I18N: Record<Lang, Strings> = {
           familyCompoundingWhat: "Compounding (A9–A12) — whether advantage grows on its own: recurring economics, learning loops, adjacency, narrative.",
           constraintsIntro: "Your three lowest-scoring attributes — the ceiling on everything else until they move. \"Aim for\" is what a 5/5 looks like; \"Fix\" is the move that gets you there.",
           engineIntro: "Your three highest-scoring attributes — the strengths carrying you today. Protecting these usually returns more than chasing a new one, because losing a real strength costs more than adding an average one.",
+        },
+        v2: {
+          studio: {
+            title: "Route Studio",
+            intro: "Three states, kept deliberately separate: the route your evidence proves, the route you choose to build, and whether you've activated it. Most companies start with none proven — that is normal, and it is what the choice exists for.",
+            diagnosed: "Diagnosed — the route your evidence supports today",
+            bestFit: "Best fit from evidence",
+            fit: "Fit scores",
+            recNote: "A recommendation, not a verdict — you may choose differently, with reasons.",
+            chosen: "Chosen — the route you commit to build",
+            chosenMatch: "Your choice matches the best-fit route from your own evidence.",
+            chosenDiffers: "You've chosen a route your evidence doesn't yet rank first — a legitimate bet, made with reasons.",
+            changeRoute: "Change chosen route",
+            activated: "Activated — has your chosen route passed its evidence gates?",
+            building: "BUILDING",
+            activatedWord: "ACTIVATED",
+            gatesOf: "of 3 gates",
+            gate3: "A named third party earns real revenue through the layer",
+            gate3Hint: "The only gate you attest to — the other two are read from your scorecard and altitude.",
+            cardTitle: "Your route strategy card",
+            killLabel: "Kill criterion",
+            killNote: "The choice is a commitment with a stop rule, not a label. Review it quarterly.",
+            designRule: "The chosen route never changes your scores, your index, or your diagnosed route. It appears everywhere with its status attached — so aspiration can never impersonate evidence. Presenting a chosen route as a diagnosed one is, in this framework's language, exactly what WeWork and Nikola did.",
+            card: {
+              objective: "Strategic objective", asset: "Core asset", relationship: "Primary relationship",
+              model: "Economic model", proof: "Main proof", risk: "Main risk", milestone: "First milestone",
+            },
+          },
+          ceiling: {
+            title: "Ceiling Test — is the mountain tall enough?",
+            intro: "Pick your industry; every other number derives from your scores, your altitude and your chosen route. Two ceilings: what you OWN today, and what your chosen route would UNLOCK.",
+            industry: "Your industry", industryPh: "Select your industry…",
+            ambition: "Your ambition — target annual revenue ($M)",
+            ambitionHint: "The verdict is computed against this — the framework's $1T threshold, generalised to your own ambition.",
+            ambitionExample: "Enter your target annual revenue in millions of dollars. For example: a $1 billion target is 1000 · $500 million is 500 · $10 billion is 10000.",
+            verdictPrompt: "Enter your ambition above to see the verdict against it.",
+            atlasTitle: "What the Atlas says about your industry",
+            pool: "Economic-profit pool", poolHint: "The prize pool: profit above the cost of capital, per year, across the industry.",
+            chain: "Value chain", topLayer: "Where top value sits", leaders: "What the leaders max", exemplars: "Who sits there today",
+            owned: "Ceiling 1 · What you OWN today", ownedSub: "Current architecture, no change.",
+            access: "Pool access from your altitude", accessHint: "How much of the industry pool is addressable from your altitude — a product company cannot toll flows it never touches; access expands only by climbing.",
+            slice: "Your defensible slice", sliceHint: "Derived from your scorecard — the share of an addressable pool your position could capture and defend. Above ~50% invites a regulatory remedy.",
+            multiple: "Durability multiple", multipleHint: "What the market pays per dollar of durable profit: ~25× orchestration, ~15× constraint, ~12× aggregation, ~8× pre-route product economics.",
+            ownedCeiling: "Ceiling you own",
+            conditional: "Ceiling 2 · What your chosen route would UNLOCK", conditionalSub: "Conditional — you do not own this until the gates pass.",
+            conditionalCeiling: "Conditional ceiling",
+            gap: "The route gap", gapHint: "The distance between your two ceilings is the value of building the route — transferred to you by evidence, never by narrative.",
+            missingPrefix: "Missing evidence:", missingNone: "all gates already pass.",
+            verdict: "The verdict, against your ambition",
+            ownV: "OWN IT", ownBody: "Your current architecture already reaches your ambition — the constraint is execution, not the route. Run it well.",
+            buildV: "BUILD", buildBody: "Your current architecture cannot reach your ambition, but your chosen route can. The constraint is neither execution nor market size — it is BUILDING THE ROUTE. Every resource that does not serve the activation gates is misallocated.",
+            repV: "REPOSITION", repBody: "Even your activated route cannot reach this ambition in this industry — the pool itself is the limit. Re-scope the ambition, or pick a larger pool.",
+            method: "Method: economic profit only (returns above the cost of capital), never revenue or TAM. Access is the share of the pool addressable from each altitude; your slice derives from Bottleneck control, Ecosystem compounding and Account depth; multiples price durability by route. Every number can answer: where did this come from?",
+          },
+          shadows: {
+            title: "Shadow Match — your nearest shapes",
+            intro: "Your closest shapes in the 90-company casebank, by distance across the twelve attributes. Shape is not destiny — it is the outside view.",
+            nearestSuccess: "Nearest success — study how it built and defends the layer",
+            nearestCaution: "Nearest cautionary tale — the error your shape is prone to",
+            distance: "distance", alt: "Altitude", abi: "ABI", route: "Route",
+            seeAll: "See the full casebank →",
+            distanceExplain: "Distance is the total gap across all twelve of your 0–5 scores — add up how far each attribute differs. 0 means an identical shape; 60 is the opposite. The lower the number, the more your scorecards rhyme.",
+            distanceMax: "of 60",
+            clickHint: "Click to read the full case study",
+            studyBusiness: "The business",
+            studyDecisive: "The decisive moment",
+            studyVerdict: "Framework verdict",
+            studyScorecard: "The 12-attribute scorecard vs yours",
+            studyThisCompany: "This company",
+            studyYou: "You",
+            studyClose: "Close",
+          },
+          blueprint: {
+            title: "Your Blueprint",
+            intro: "Everything the suite knows, assembled into a strategy you can read aloud to a board. Every line recalculates as your answers change.",
+            s1: "1 · Where you stand", s2: "2 · Your industry, read from the Atlas", s3: "3 · Your shadows",
+            s4: "4 · The ceiling and the gap", s5: "5 · Your next three moves (weakest attributes, route-aware)", s6: "6 · Standing flags & cadence",
+            standAt: "You stand at", index: "with an index of", diagRoute: "Diagnosed route", chosenRoute: "Chosen route", status: "status",
+            inIndustry: "In", topValue: ", top value sits at", leadersMax: "The highest-valued companies max", youScore: "You score", and: "and",
+            gapHere: "— the gap between you and the top of your industry is, in attribute terms, exactly here. These two belong at the top of the roadmap.",
+            nearestShape: "Your nearest shape is", shapeSuccess: "Your nearest shape is itself a success — study how it built and defends the layer, because your scores rhyme with its early architecture.", shapeCaution: "Your nearest shape is a cautionary tale — the error it made is the one your shape is most prone to.", shapeNote: "Shape is not destiny; it is the outside view.",
+            ceilOwn: "Ceiling you own today", ceilCond: "Conditional ceiling if the route activates", ceilGap: "route gap you do not own until the gates pass", ceilVerdict: "Verdict against your ambition",
+            flagsBubble: "Bubble", flagsDecay: "Decay", flagsRoute: "Route stall", clear: "clear", raised: "raised",
+            kill: "Kill criterion", cadence: "Re-run this suite quarterly: score first, discuss second, and let the flags argue back.",
+          },
+          roadmap: {
+            title: "Route Roadmap",
+            intro: "The build questions change with the route you chose in the Route Studio. Answer them with evidence and dates — an aperture that costs nothing has not been found yet.",
+            buildingRoute: "Building Route",
+            questionsTitle: "The seven build questions",
+            milestonesTitle: "Dated milestones — the preregistration made operational",
+            d90: "90-day milestone",
+            d180: "180-day milestone",
+            d365: "365-day activation test",
+            killInForce: "Kill criterion in force",
+            reviewNote: "Review quarterly, beside the decay monitor.",
+          },
         },
       },
       lib: {
@@ -453,6 +601,103 @@ export const I18N: Record<Lang, Strings> = {
           familyCompoundingWhat: "التراكم (A9–A12) — هل تنمو الميزة من تلقاء نفسها: الاقتصاد المتكرّر، حلقات التعلّم، التوسّع الجانبي، السردية.",
           constraintsIntro: "سماتك الثلاث الأدنى درجةً — وهي سقف كل ما عداها حتى تتحرّك. «استهدِف» يصف ما تبدو عليه الـ 5/5؛ و«الإصلاح» هو الخطوة التي توصلك إليها.",
           engineIntro: "سماتك الثلاث الأعلى درجةً — وهي القوى التي تحملك اليوم. حمايتها غالبًا تعود بأكثر من مطاردة سمة جديدة، لأن خسارة قوّةٍ حقيقية أغلى من إضافة سمةٍ متوسّطة.",
+        },
+        v2: {
+          studio: {
+            title: "استوديو المسار",
+            intro: "ثلاث حالاتٍ نفصل بينها عمدًا: المسار الذي تُثبِته أدلّتك، والمسار الذي تختار بناءه، وما إذا كنت قد فعّلته. أغلب الشركات تبدأ دون أيّ مسارٍ مُثبَت — وهذا طبيعيّ، وهو ما وُجِد الاختيار من أجله.",
+            diagnosed: "المُشخَّص — المسار الذي تدعمه أدلّتك اليوم",
+            bestFit: "الأنسب حسب الأدلّة",
+            fit: "درجات الملاءمة",
+            recNote: "توصيةٌ لا حُكم — يمكنك أن تختار غير ذلك، مع أسباب.",
+            chosen: "المختار — المسار الذي تلتزم ببنائه",
+            chosenMatch: "اختيارك يطابق المسار الأنسب المستمدّ من أدلّتك.",
+            chosenDiffers: "اخترت مسارًا لا تُرتّبه أدلّتك أوّلًا بعد — رهانٌ مشروع، يُتّخذ بأسباب.",
+            changeRoute: "غيّر المسار المختار",
+            activated: "المُفعَّل — هل اجتاز مسارك المختار بوّابات الأدلّة؟",
+            building: "قيد البناء",
+            activatedWord: "مُفعَّل",
+            gatesOf: "من ٣ بوّابات",
+            gate3: "طرفٌ ثالثٌ مُسمّى يكسب إيرادًا حقيقيًّا من خلال الطبقة",
+            gate3Hint: "البوّابة الوحيدة التي تُقرّها بنفسك — تُقرأ الأُخرَيان من بطاقة درجاتك وارتفاعك.",
+            cardTitle: "بطاقة استراتيجيّة مسارك",
+            killLabel: "معيار الإيقاف",
+            killNote: "الاختيار التزامٌ بقاعدة توقّف، لا تسمية. راجِعه فصليًّا.",
+            designRule: "المسار المختار لا يُغيّر درجاتك ولا مؤشّرك ولا مسارك المُشخَّص. يظهر في كلّ مكانٍ وحالته مرفقةٌ به — كي لا ينتحل الطموحُ صفةَ الدليل. تقديم المسار المختار على أنّه مُشخَّص هو، بلغة الحالات الثلاث، ما فعلته WeWork و Nikola تحديدًا.",
+            card: {
+              objective: "الهدف الاستراتيجي", asset: "الأصل الجوهري", relationship: "العلاقة الأساسية",
+              model: "النموذج الاقتصادي", proof: "الإثبات الرئيس", risk: "الخطر الرئيس", milestone: "أوّل معلَم",
+            },
+          },
+          ceiling: {
+            title: "اختبار السقف — هل الجبل عالٍ بما يكفي؟",
+            intro: "اختر صناعتك؛ كلّ رقمٍ آخر يُشتقّ من درجاتك وارتفاعك ومسارك المختار. سقفان: ما تملكه اليوم، وما سيفتحه مسارك المختار.",
+            industry: "صناعتك", industryPh: "اختر صناعتك…",
+            ambition: "طموحك — الإيراد السنويّ المستهدَف (مليون $)",
+            ambitionHint: "يُحتسَب الحكم مقابل هذا الرقم — عتبة التريليون في الإطار، مُعمّمةً على طموحك أنت.",
+            ambitionExample: "أدخِل إيرادك السنويّ المستهدَف بملايين الدولارات. مثلًا: هدف مليار دولار يُكتَب 1000 · و500 مليون يُكتَب 500 · و10 مليارات تُكتَب 10000.",
+            verdictPrompt: "أدخِل طموحك أعلاه لترى الحكم مقابله.",
+            atlasTitle: "ما يقوله الأطلس عن صناعتك",
+            pool: "وعاء الربح الاقتصادي", poolHint: "وعاء الجائزة: الربح فوق كُلفة رأس المال، سنويًّا، عبر الصناعة.",
+            chain: "سلسلة القيمة", topLayer: "أين تقع أعلى قيمة", leaders: "ما الذي يُعظّمه الروّاد", exemplars: "من يجلس هناك اليوم",
+            owned: "السقف ١ · ما تملكه اليوم", ownedSub: "البنية الحالية، دون تغيير.",
+            access: "نفاذك إلى الوعاء من ارتفاعك", accessHint: "كم من وعاء الصناعة يمكن الوصول إليه من ارتفاعك — شركة المنتج لا تستطيع فرض رسمٍ على تدفّقاتٍ لا تلمسها؛ يتّسع النفاذ بالصعود فقط.",
+            slice: "حصّتك القابلة للدفاع", sliceHint: "مُشتقّة من بطاقة درجاتك — حصّة الوعاء القابل للوصول التي يمكن لموقعك أن يلتقطها ويدافع عنها. فوق ~٥٠٪ تستدعي علاجًا تنظيميًّا.",
+            multiple: "مُضاعِف الاستدامة", multipleHint: "ما يدفعه السوق لكلّ دولار ربحٍ مُستدام: ~٢٥× تنسيق، ~١٥× تحكّم بالعُقدة، ~١٢× تجميع، ~٨× اقتصاديّات منتجٍ قبل المسار.",
+            ownedCeiling: "السقف الذي تملكه",
+            conditional: "السقف ٢ · ما سيفتحه مسارك المختار", conditionalSub: "مشروط — لا تملكه حتى تجتاز البوّابات.",
+            conditionalCeiling: "السقف المشروط",
+            gap: "فجوة المسار", gapHint: "المسافة بين سقفَيك هي قيمة بناء المسار — تنتقل إليك بالدليل لا بالسرديّة.",
+            missingPrefix: "أدلّةٌ ناقصة:", missingNone: "كلّ البوّابات تُجتاز أصلًا.",
+            verdict: "الحكم، مقابل طموحك",
+            ownV: "تملكه", ownBody: "بنيتك الحالية تبلغ طموحك أصلًا — القيد هو التنفيذ لا المسار. أَحسِن تشغيله.",
+            buildV: "ابْنِ", buildBody: "بنيتك الحالية لا تبلغ طموحك، لكن مسارك المختار يبلغه. القيد ليس التنفيذ ولا حجم السوق — بل بناء المسار. كلّ موردٍ لا يخدم بوّابات التفعيل هو موردٌ مُساء تخصيصه.",
+            repV: "أعِد التموضع", repBody: "حتى مسارك المُفعَّل لا يبلغ هذا الطموح في هذه الصناعة — الوعاء نفسه هو الحدّ. أعِد تحجيم الطموح، أو اختر وعاءً أكبر.",
+            method: "المنهج: الربح الاقتصادي فقط (عوائد فوق كُلفة رأس المال)، لا الإيراد ولا حجم السوق الكلّي. النفاذ هو حصّة الوعاء القابلة للوصول من كلّ ارتفاع؛ وحصّتك تُشتقّ من التحكّم بالعُقدة وتراكُم المنظومة وعُمق الحساب؛ والمُضاعِفات تُسعّر الاستدامة حسب المسار. كلّ رقمٍ يمكنه الإجابة: من أين جاء هذا؟",
+          },
+          shadows: {
+            title: "مطابقة الظلال — أقرب أشكالك",
+            intro: "أقرب أشكالك في مكتبة الحالات المكوّنة من ٩٠ شركة، بحسب المسافة عبر السمات الاثنتَي عشرة. الشكل ليس قدَرًا — بل هو النظرة الخارجيّة.",
+            nearestSuccess: "أقرب نجاح — ادرس كيف بنى الطبقة ودافع عنها",
+            nearestCaution: "أقرب حالة تحذيريّة — الخطأ الذي يميل شكلك إليه",
+            distance: "المسافة", alt: "الارتفاع", abi: "ABI", route: "المسار",
+            seeAll: "اطّلع على مكتبة الحالات كاملةً ←",
+            distanceExplain: "المسافة هي مجموع الفجوة عبر درجاتك الاثنتَي عشرة (٠–٥) — اجمع كم يبتعد كلّ سمةٍ عن نظيرتها. الصفر يعني شكلًا مطابقًا؛ و٦٠ هو النقيض. كلّما قلّ الرقم، تشابهت بطاقتا الدرجات أكثر.",
+            distanceMax: "من ٦٠",
+            clickHint: "انقر لقراءة دراسة الحالة كاملةً",
+            studyBusiness: "النشاط",
+            studyDecisive: "اللحظة الحاسمة",
+            studyVerdict: "حُكم الإطار",
+            studyScorecard: "بطاقة السمات الاثنتَي عشرة مقابل درجاتك",
+            studyThisCompany: "هذه الشركة",
+            studyYou: "أنت",
+            studyClose: "إغلاق",
+          },
+          blueprint: {
+            title: "مخطّطك",
+            intro: "كلّ ما تعرفه الأداة، مجموعًا في استراتيجيّةٍ تقرؤها أمام مجلس إدارة. كلّ سطرٍ يُعاد حسابه مع تغيّر إجاباتك.",
+            s1: "١ · أين تقف", s2: "٢ · صناعتك، مقروءةً من الأطلس", s3: "٣ · ظِلالك",
+            s4: "٤ · السقف والفجوة", s5: "٥ · خطواتك الثلاث التالية (أضعف السمات، بحسب المسار)", s6: "٦ · الرايات القائمة والإيقاع",
+            standAt: "أنت تقف عند", index: "بمؤشّرٍ قدره", diagRoute: "المسار المُشخَّص", chosenRoute: "المسار المختار", status: "الحالة",
+            inIndustry: "في", topValue: "، تقع أعلى قيمةٍ عند", leadersMax: "الشركات الأعلى قيمةً تُعظّم", youScore: "أنت تُسجّل", and: "و",
+            gapHere: "— الفجوة بينك وبين قمّة صناعتك، بلغة السمات، هنا تحديدًا. هاتان السمتان في رأس خارطة الطريق.",
+            nearestShape: "أقرب شكلٍ لك هو", shapeSuccess: "أقرب شكلٍ لك هو نفسه نجاح — ادرس كيف بنى الطبقة ودافع عنها، فدرجاتك تُشابه بنيته المبكّرة.", shapeCaution: "أقرب شكلٍ لك حالةٌ تحذيريّة — الخطأ الذي ارتكبته هو أكثر ما يميل شكلك إليه.", shapeNote: "الشكل ليس قدَرًا؛ إنّه النظرة الخارجيّة.",
+            ceilOwn: "السقف الذي تملكه اليوم", ceilCond: "السقف المشروط إذا تفعّل المسار", ceilGap: "فجوة مسارٍ لا تملكها حتى تُجتاز البوّابات", ceilVerdict: "الحكم مقابل طموحك",
+            flagsBubble: "الفقاعة", flagsDecay: "التآكل", flagsRoute: "تعثّر المسار", clear: "خالٍ", raised: "مرفوعة",
+            kill: "معيار الإيقاف", cadence: "أعِد تشغيل هذه الأداة فصليًّا: سجّل أوّلًا، ناقِش ثانيًا، ودَعِ الرايات تُجادلك.",
+          },
+          roadmap: {
+            title: "خارطة طريق المسار",
+            intro: "أسئلة البناء تتغيّر بتغيّر المسار الذي اخترته في استوديو المسار. أجِب عنها بالأدلّة والتواريخ — الفتحة التي لا تُكلّف شيئًا لم تُوجَد بعد.",
+            buildingRoute: "بناء المسار",
+            questionsTitle: "أسئلة البناء السبعة",
+            milestonesTitle: "معالمُ مؤرّخة — التسجيل المسبق مُفعَّلًا",
+            d90: "معلَم ٩٠ يومًا",
+            d180: "معلَم ١٨٠ يومًا",
+            d365: "اختبار التفعيل عند ٣٦٥ يومًا",
+            killInForce: "معيار الإيقاف السّاري",
+            reviewNote: "راجِعه فصليًّا، إلى جانب مِرقاب التآكل.",
+          },
         },
       },
       lib: {

@@ -24,6 +24,10 @@ interface DiagnosticRow {
   scores: SavedDiagnostic["scores"];
   ceiling_pool: number;
   ceiling_share: number;
+  industry_id: string | null;
+  ambition_b: number | null;
+  chosen_route: SavedDiagnostic["chosenRoute"] | null;
+  gate3_evidence: boolean | null;
   language: SavedDiagnostic["language"];
   created_at: string;
   updated_at: string;
@@ -40,6 +44,11 @@ function rowToDiagnostic(r: DiagnosticRow): SavedDiagnostic {
     scores: r.scores,
     ceilingPool: r.ceiling_pool,
     ceilingShare: r.ceiling_share,
+    // Columns added with the v2 suite — tolerate rows saved before the migration.
+    industryId: r.industry_id ?? "",
+    ambitionB: r.ambition_b ?? 50,
+    chosenRoute: r.chosen_route ?? "A",
+    gate3Evidence: r.gate3_evidence ?? false,
     language: r.language,
     createdAt: r.created_at,
     updatedAt: r.updated_at,
@@ -55,6 +64,10 @@ function inputToRow(input: DiagnosticInput) {
     scores: input.scores,
     ceiling_pool: input.ceilingPool,
     ceiling_share: input.ceilingShare,
+    industry_id: input.industryId || null,
+    ambition_b: input.ambitionB,
+    chosen_route: input.chosenRoute,
+    gate3_evidence: input.gate3Evidence,
     language: input.language,
   };
 }
