@@ -5,6 +5,7 @@ import { useDiagnostic } from "@/context/DiagnosticContext";
 import { useUI } from "@/context/UIContext";
 import { useContent } from "@/lib/i18n/useContent";
 import { computeAltitude } from "@/lib/engine";
+import { FAMILY_COLORS, type Family } from "@/lib/data/framework";
 import { ConsultCta } from "@/components/ConsultCta";
 
 // Home page for the ABtaker design — fully bilingual. Content comes from
@@ -119,6 +120,40 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* ── The 12 attributes ────────────────────────────── */}
+      <section className="pb-16">
+        <h2 className="mb-1.5 font-serif text-[28px] font-semibold text-ink">{h.attrsTitle}</h2>
+        <p className="mb-3 text-[15px] text-mud">{h.attrsSub}</p>
+        <p className="mb-7 text-[13px] text-stone">{h.attrsNote}</p>
+        <div className="grid gap-8 md:grid-cols-3">
+          {(["position", "architecture", "compounding"] as Family[]).map((fam) => {
+            const color = FAMILY_COLORS[fam];
+            const attrs = c.attrMeta.filter((a) => a.family === fam);
+            return (
+              <div key={fam}>
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-sm" style={{ background: color }} />
+                  <span className="text-[13px] font-bold uppercase tracking-[0.06em]" style={{ color }}>
+                    {c.familyLabel[fam]}
+                  </span>
+                </div>
+                <div className="space-y-2.5">
+                  {attrs.map((a) => (
+                    <div key={a.code} className="rounded-[12px] border border-sand bg-white p-3.5">
+                      <div className="mb-1 flex items-baseline gap-2">
+                        <span className="font-mono text-[12px] font-bold" style={{ color }}>{a.code}</span>
+                        <span className="text-[14px] font-semibold text-ink">{a.name}</span>
+                      </div>
+                      <p className="text-[12.5px] leading-[1.5] text-mud">{a.def}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* ── Case studies ─────────────────────────────────── */}
       <section className="pb-16">
         <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
@@ -139,20 +174,14 @@ export function HomePage() {
       {/* ── What is ABtaker ──────────────────────────────── */}
       <section className="pb-16">
         <div className="overflow-hidden rounded-[20px] bg-ink px-8 py-14 sm:px-14">
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
               <span className="mb-5 inline-block rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-gold">
                 {h.aboutEyebrow}
               </span>
               <h2 className="mb-5 font-serif text-[32px] font-semibold leading-[1.12] text-paper sm:text-[40px]">{h.aboutHeadline}</h2>
-              <p className="mb-4 max-w-[560px] text-[16px] leading-[1.7] text-wheat">{h.aboutP1}</p>
-              <p className="mb-6 max-w-[560px] text-[16px] leading-[1.7] text-wheat">{h.aboutP2}</p>
-
-              {/* The naming story */}
-              <div className="max-w-[560px] rounded-xl bg-white/[0.04] p-5" style={{ borderInlineStart: "3px solid #F2C94C" }}>
-                <div className="mb-2 text-[13px] font-bold uppercase tracking-[0.08em] text-gold">{h.nameTitle}</div>
-                <p className="text-[15px] leading-[1.7] text-wheat">{h.nameBody}</p>
-              </div>
+              <p className="mb-4 text-[16px] leading-[1.7] text-wheat">{h.aboutP1}</p>
+              <p className="text-[16px] leading-[1.7] text-wheat">{h.aboutP2}</p>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-7">
@@ -163,6 +192,13 @@ export function HomePage() {
               </button>
               <p className="mt-3 text-center text-[12px] text-wheat/70">{h.academyNote}</p>
             </div>
+          </div>
+
+          {/* The naming story — full-width band so it reads well and neither
+              column is left with a tall navy void. */}
+          <div className="mt-8 rounded-xl bg-white/[0.04] p-6" style={{ borderInlineStart: "3px solid #F2C94C" }}>
+            <div className="mb-2 text-[13px] font-bold uppercase tracking-[0.08em] text-gold">{h.nameTitle}</div>
+            <p className="max-w-[900px] text-[15px] leading-[1.7] text-wheat">{h.nameBody}</p>
           </div>
 
           {/* What ABtaker gives you */}

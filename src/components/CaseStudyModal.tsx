@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { AttrMeta } from "@/lib/data/framework";
+import { FAMILY_COLORS, type AttrMeta } from "@/lib/data/framework";
 import type { Scores } from "@/lib/data/cases";
 import type { CasebankEntry } from "@/lib/data/casebank";
 import { CASEBANK_STUDIES } from "@/lib/data/casebankStudies";
@@ -78,22 +78,26 @@ export function CaseStudyModal({
 
           {/* Scorecard (with the user's overlay when comparing) */}
           <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.08em] text-stone">{compare ? v.shadows.studyScorecard : v.shadows.studyScorecardSolo}</div>
+          <p className="mb-2.5 text-[11px] leading-snug text-stone">{v.shadows.studyScorecardLegend}</p>
           {compare && (
             <div className="mb-2 flex gap-4 text-[11px]">
               <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: outcomeColor }} />{v.shadows.studyThisCompany}</span>
               <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-ink" />{v.shadows.studyYou}</span>
             </div>
           )}
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {attrMeta.map((a) => (
-              <div key={a.code} className="flex items-center gap-2 text-[11px]">
-                <span className="w-8 flex-none font-mono font-bold text-stone">{a.code}</span>
-                <span className="hidden w-40 flex-none truncate text-mud sm:block">{a.name}</span>
+              <div key={a.code} className="flex items-center gap-2.5 text-[11px]" title={`${a.code} · ${a.name} — ${a.def}`}>
+                <span className="w-7 flex-none font-mono font-bold" style={{ color: FAMILY_COLORS[a.family] }}>{a.code}</span>
+                <div className="w-32 flex-none sm:w-44">
+                  <div className="truncate font-semibold text-ink">{a.name}</div>
+                  <div className="hidden truncate text-[10px] leading-tight text-stone sm:block">{a.def}</div>
+                </div>
                 <div className="flex flex-1 flex-col gap-1">
                   <Bar value={entry.scores[a.code]} color={outcomeColor} />
                   {compare && userScores && <Bar value={userScores[a.code]} color="#010126" />}
                 </div>
-                <span className="w-14 flex-none text-right font-mono text-stone">
+                <span className="w-12 flex-none text-right font-mono text-stone">
                   {entry.scores[a.code]}{compare && userScores ? ` · ${userScores[a.code]}` : ""}
                 </span>
               </div>

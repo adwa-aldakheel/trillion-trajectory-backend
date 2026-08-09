@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Diagnosis } from "@/lib/engine";
+import { ATTR_COLOR, type AttrCode } from "@/lib/data/framework";
 
 // The 12-attribute radar: three concentric rings, a filled score polygon, code
 // labels, and a hoverable dot at each plotted score. Hovering a dot reveals
@@ -25,7 +26,7 @@ export function Radar({
       <polygon points={diagnosis.radarPoints} fill={fill} stroke="#4A33EE" strokeWidth="2" />
 
       {diagnosis.radarLabels.map((l) => (
-        <text key={l.code} x={l.x} y={l.y} fontSize="9" fill="#6E7191" textAnchor="middle">
+        <text key={l.code} x={l.x} y={l.y} fontSize="9" fontWeight="700" fill={ATTR_COLOR[l.code as AttrCode] ?? "#6E7191"} textAnchor="middle">
           {l.code}
         </text>
       ))}

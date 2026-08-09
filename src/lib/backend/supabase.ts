@@ -8,10 +8,12 @@
 
 import { createClient, type SupabaseClient, type Session as SbSession } from "@supabase/supabase-js";
 import type {
+  AnalyticsEventInput, AnalyticsOverview, AnalyticsUser,
   Backend, AuthListener, AuthUser, ConsultationInput, ConsultationRequest,
   ConsultationStatus, Credentials, DiagnosticInput,
   Result, SavedDiagnostic, Session, VerificationChallenge,
 } from "./contract";
+import { buildOverview, type RawAnalyticsEvent } from "./analytics";
 
 // Shape of a row in the `diagnostics` table (snake_case, as Postgres stores it).
 interface DiagnosticRow {
@@ -134,6 +136,25 @@ function consultationToRow(input: ConsultationInput) {
     source: input.source || null,
     language: input.language,
   };
+}
+
+// Shape of a row in the `analytics_events` table (snake_case).
+interface AnalyticsRow {
+  event: string;
+  session_id: string;
+  visitor_id: string;
+  path: string | null;
+  language: string | null;
+  created_at: string;
+}
+
+// Shape of a row in the `profiles` table (snake_case) — populated by a trigger
+// on auth.users so admins can read the user list without touching auth.users.
+interface ProfileRow {
+  id: string;
+  email: string | null;
+  name: string | null;
+  created_at: string;
 }
 
 function toAuthUser(sb: SbSession): AuthUser {
@@ -335,6 +356,68 @@ export function createSupabaseBackend(url: string, anonKey: string): Backend {
           .eq("id", id);
         if (error) return { ok: false, error: error.message };
         return { ok: true, data: null };
+      },
+    },
+
+    // Backed by `analytics_events` (anyone may INSERT; only admins SELECT) plus
+    // the `profiles` table (admin-readable user list). overview() reads the raw
+    // rows for the window and aggregates them with the shared buildOverview().
+    // See supabase/schema.sql.
+    analytics: {
+      async track(input: AnalyticsEventInput): Promise<void> {
+        try {
+          const { data: userData } = await sb.auth.getUser();
+          await sb.from("analytics_events").insert({
+            event: input.event,
+            session_id: input.sessionId,
+            visitor_id: input.visitorId,
+            path: input.path ?? null,
+            meta: input.meta ?? null,
+            language: input.language,
+            user_id: userData.user?.id ?? null,
+          });
+        } catch {
+          /* analytics must never break the app */
+        }
+      },
+
+      async overview(days = 30): Promise<Result<AnalyticsOverview>> {
+        const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+
+        const [evtRes, profRes, consultRes] = await Promise.all([
+          sb.from("analytics_events")
+            .select("event,session_id,visitor_id,path,language,created_at")
+            .gte("created_at", cutoff)
+            .order("created_at", { ascending: false })
+            .limit(50000),
+          sb.from("profiles").select("id,email,name,created_at"),
+          sb.from("consultation_requests").select("*"),
+        ]);
+
+        if (evtRes.error) return { ok: false, error: evtRes.error.message };
+        if (profRes.error) return { ok: false, error: profRes.error.message };
+        if (consultRes.error) return { ok: false, error: consultRes.error.message };
+
+        const events: RawAnalyticsEvent[] = (evtRes.data as AnalyticsRow[]).map((r) => ({
+          event: r.event,
+          sessionId: r.session_id,
+          visitorId: r.visitor_id,
+          path: r.path ?? undefined,
+          language: r.language ?? undefined,
+          createdAt: r.created_at,
+        }));
+        const users: AnalyticsUser[] = (profRes.data as ProfileRow[]).map((r) => ({
+          id: r.id,
+          email: r.email ?? "",
+          name: r.name ?? undefined,
+          createdAt: r.created_at,
+        }));
+        const consultations = (consultRes.data as ConsultationRow[]).map(rowToConsultation);
+
+        return {
+          ok: true,
+          data: buildOverview({ events, users, consultations, days, now: new Date() }),
+        };
       },
     },
   };

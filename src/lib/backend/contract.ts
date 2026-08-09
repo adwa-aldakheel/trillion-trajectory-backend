@@ -132,6 +132,62 @@ export interface ConsultationRequest extends ConsultationInput {
   userId: string | null;
 }
 
+// ── Analytics ────────────────────────────────────────────────
+
+/** The tracked interactions. Kept deliberately small — everything else the
+ *  dashboard needs (users, consultations) is derived from existing data. */
+export type AnalyticsEventName = "page_view" | "diagnostic_completed";
+
+/** What the client sends on each tracked interaction. Anonymous by design:
+ *  a persistent visitorId (this browser) and a per-tab sessionId, no PII. */
+export interface AnalyticsEventInput {
+  event: AnalyticsEventName;
+  /** Per-tab session id (sessionStorage) — the unit for bounce rate. */
+  sessionId: string;
+  /** Persistent per-browser id (localStorage) — the unit for unique visitors. */
+  visitorId: string;
+  /** Route path for page_view events. */
+  path?: string;
+  /** Optional extra properties (e.g. altitude for a completed diagnostic). */
+  meta?: Record<string, unknown>;
+  language: Lang;
+}
+
+/** A user surfaced in the admin dashboard (id + email + join date). */
+export interface AnalyticsUser {
+  id: string;
+  email: string;
+  name?: string;
+  createdAt: string; // ISO timestamp
+}
+
+/** The fully-aggregated dashboard read-out for a chosen window (in days). */
+export interface AnalyticsOverview {
+  generatedAt: string;
+  days: number;
+  totals: {
+    pageViews: number;
+    uniqueVisitors: number;
+    sessions: number;
+    /** % of sessions with a single page view (0–100). */
+    bounceRate: number;
+    avgPagesPerSession: number;
+    diagnosticsCompleted: number;
+    /** Consultation requests received within the window. */
+    consultations: number;
+    /** New accounts created within the window. */
+    signups: number;
+    /** Total accounts, all-time. */
+    users: number;
+  };
+  timeseries: { date: string; views: number; visitors: number }[];
+  topPages: { path: string; views: number }[];
+  byLanguage: { language: string; count: number }[];
+  funnel: { visitors: number; diagnostics: number; consultations: number };
+  consultationsByStatus: Record<ConsultationStatus, number>;
+  recentUsers: AnalyticsUser[];
+}
+
 // ── The contract ─────────────────────────────────────────────
 
 export type AuthListener = (session: Session | null) => void;
@@ -181,5 +237,14 @@ export interface Backend {
     list(): Promise<Result<ConsultationRequest[]>>;
     /** Admin — move a request through its lifecycle. */
     updateStatus(id: string, status: ConsultationStatus): Promise<Result<null>>;
+  };
+
+  analytics: {
+    /** Fire-and-forget interaction tracking. Anyone can call it; never throws
+     *  and never blocks the UI — a failed track is silently dropped. */
+    track(input: AnalyticsEventInput): Promise<void>;
+    /** Admin — the aggregated dashboard over the last `days` (default 30).
+     *  Restricted server-side (RLS) to admin accounts. */
+    overview(days?: number): Promise<Result<AnalyticsOverview>>;
   };
 }

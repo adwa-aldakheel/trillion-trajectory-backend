@@ -146,3 +146,100 @@ create policy "admins update requests"
   to authenticated
   using (public.is_abtaker_admin())
   with check (public.is_abtaker_admin());
+
+-- ═════════════════════════════════════════════════════════════
+-- Analytics events (the admin dashboard: visits, bounce, diagnostics …).
+--
+-- Anyone — signed in or not — may INSERT an event (the site tracks page
+-- views + completed diagnostics with an anonymous visitor/session id, no PII).
+-- Only ADMINS can READ them, and the /admin dashboard aggregates the raw rows
+-- client-side. Events are immutable: no UPDATE or DELETE policy is granted.
+-- ═════════════════════════════════════════════════════════════
+
+create table if not exists public.analytics_events (
+  id          uuid primary key default gen_random_uuid(),
+  user_id     uuid references auth.users (id) on delete set null,
+  event       text not null,        -- 'page_view' | 'diagnostic_completed'
+  session_id  text not null,        -- per-tab id (bounce rate)
+  visitor_id  text not null,        -- per-browser id (unique visitors)
+  path        text,                 -- route path for page_view
+  meta        jsonb,                -- optional extra properties
+  language    text,
+  created_at  timestamptz not null default now()
+);
+
+create index if not exists analytics_events_created_idx
+  on public.analytics_events (created_at desc);
+create index if not exists analytics_events_event_idx
+  on public.analytics_events (event, created_at desc);
+
+alter table public.analytics_events enable row level security;
+
+-- Public capture: anyone (anonymous visitors included) may insert an event.
+drop policy if exists "anyone can log an event" on public.analytics_events;
+create policy "anyone can log an event"
+  on public.analytics_events for insert
+  to anon, authenticated
+  with check (true);
+
+-- Only admins can read the event stream.
+drop policy if exists "admins read events" on public.analytics_events;
+create policy "admins read events"
+  on public.analytics_events for select
+  to authenticated
+  using (public.is_abtaker_admin());
+
+-- ═════════════════════════════════════════════════════════════
+-- Profiles — an admin-readable mirror of auth.users (id, email, name, joined).
+--
+-- The app's anon key cannot query auth.users, so the dashboard's "users &
+-- emails" list reads from this table instead. A trigger keeps it in sync: a
+-- row is created whenever a new account signs up. RLS lets a user read their
+-- OWN profile and admins read ALL profiles; nobody writes it directly (the
+-- trigger runs as the table owner and bypasses RLS).
+-- ═════════════════════════════════════════════════════════════
+
+create table if not exists public.profiles (
+  id         uuid primary key references auth.users (id) on delete cascade,
+  email      text,
+  name       text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.profiles enable row level security;
+
+drop policy if exists "read own profile" on public.profiles;
+create policy "read own profile"
+  on public.profiles for select
+  to authenticated
+  using (auth.uid() = id);
+
+drop policy if exists "admins read profiles" on public.profiles;
+create policy "admins read profiles"
+  on public.profiles for select
+  to authenticated
+  using (public.is_abtaker_admin());
+
+-- Create/refresh a profile row when an account is created.
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.profiles (id, email, name, created_at)
+  values (new.id, new.email, new.raw_user_meta_data ->> 'full_name', new.created_at)
+  on conflict (id) do update
+    set email = excluded.email,
+        name  = coalesce(excluded.name, public.profiles.name);
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- Backfill profiles for accounts that existed before this trigger was added.
+insert into public.profiles (id, email, name, created_at)
+select id, email, raw_user_meta_data ->> 'full_name', created_at
+from auth.users
+on conflict (id) do nothing;

@@ -9,7 +9,7 @@ import {
   familyNarratives, priorities, nextMove, flagChips, resultsLadder, matrixPosition,
   computeRouteStudio, computeCeilingV2, shadowPair, shadowDistance, type CeilingV2,
 } from "@/lib/engine";
-import type { AttrCode } from "@/lib/data/framework";
+import { ATTR_COLOR, type AttrCode } from "@/lib/data/framework";
 import type { RoutePlayId } from "@/lib/data/routes";
 import type { CasebankEntry } from "@/lib/data/casebank";
 import { CASEBANK_STUDIES } from "@/lib/data/casebankStudies";
@@ -351,7 +351,7 @@ export function ResultsPage() {
           <div className="mb-2 text-[12px] leading-[1.5] text-stone">{r.explain.constraintsIntro}</div>
           {diagnosis.weakest.map((g) => (
             <div key={g.code} className="border-t border-oat py-3.5">
-              <div className="mb-1 text-sm font-bold text-ink">{g.code} · {g.name} — <span className="font-mono">{g.score}/5</span></div>
+              <div className="mb-1 text-sm font-bold text-ink"><span style={{ color: ATTR_COLOR[g.code] }}>{g.code}</span> · {g.name} — <span className="font-mono">{g.score}/5</span></div>
               <div className="mb-1.5 text-[13px] leading-[1.5] text-mud">{r.aimFor}: {g.a5}</div>
               <div className="text-[13px] font-medium leading-[1.5] text-clay">{r.fix}: {g.fixAdvice}</div>
             </div>
@@ -362,7 +362,7 @@ export function ResultsPage() {
           <div className="mb-2 text-[12px] leading-[1.5] text-stone">{r.explain.engineIntro}</div>
           {diagnosis.strongest.map((g) => (
             <div key={g.code} className="border-t border-oat py-3.5">
-              <div className="mb-1 text-sm font-bold text-ink">{g.code} · {g.name} — <span className="font-mono">{g.score}/5</span></div>
+              <div className="mb-1 text-sm font-bold text-ink"><span style={{ color: ATTR_COLOR[g.code] }}>{g.code}</span> · {g.name} — <span className="font-mono">{g.score}/5</span></div>
               <div className="mb-1.5 text-[13px] leading-[1.5] text-mud">{r.operatingAt}: {g.note}</div>
               <div className="text-[13px] font-medium leading-[1.5] text-teal">{r.retain}: {g.retainAdvice}</div>
             </div>

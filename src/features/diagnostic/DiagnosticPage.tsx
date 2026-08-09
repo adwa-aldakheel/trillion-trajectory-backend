@@ -5,6 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useUI } from "@/context/UIContext";
 import { useLang } from "@/context/LangContext";
 import { useContent } from "@/lib/i18n/useContent";
+import { trackDiagnosticCompleted } from "@/lib/track";
 import type { AttrCode, Family } from "@/lib/data/framework";
 import {
   computeAltitude, computeDiagnosis, sidebarLevels,
@@ -140,7 +141,7 @@ export function DiagnosticPage() {
                     <div key={code} className="mb-3.5 rounded-[14px] border border-sand bg-white p-5">
                       <div className="mb-1.5 flex items-center justify-between">
                         <div className="flex items-center gap-2 text-[15px] font-semibold text-ink">
-                          {code} · {meta.name}
+                          <span className="font-bold" style={{ color: fam.color }}>{code}</span> · {meta.name}
                           <InfoDot tip={meta.tip} label={dg.showGuidance} />
                         </div>
                         <div className="text-[15px] font-bold" style={{ color: fam.color }}>{d.scores[code]}/5</div>
@@ -159,7 +160,13 @@ export function DiagnosticPage() {
                 })}
               </div>
             ))}
-            <button onClick={() => navigate("/results")} className="mt-2 w-full rounded-[10px] bg-rust px-[26px] py-4 text-center text-[15px] font-bold text-cream">
+            <button
+              onClick={() => {
+                trackDiagnosticCompleted(lang, { altitude: altitude.level });
+                navigate("/results");
+              }}
+              className="mt-2 w-full rounded-[10px] bg-rust px-[26px] py-4 text-center text-[15px] font-bold text-cream"
+            >
               {dg.seeDiagnosis}
             </button>
           </>

@@ -33,6 +33,7 @@ interface UI {
     routesTitle: string; routesSub: string;
     routeAName: string; routeABody: string; routeBName: string; routeBBody: string; routeCName: string; routeCBody: string;
     instrumentsTitle: string; instrumentsSub: string;
+    attrsTitle: string; attrsSub: string; attrsNote: string;
     companiesTitle: string;
     aboutEyebrow: string; aboutHeadline: string; aboutP1: string; aboutP2: string;
     // The naming story + what ABtaker offers.
@@ -111,7 +112,7 @@ interface UI {
         distance: string; alt: string; abi: string; route: string; seeAll: string;
         distanceExplain: string; distanceMax: string; clickHint: string;
         studyBusiness: string; studyDecisive: string; studyVerdict: string;
-        studyScorecard: string; studyScorecardSolo: string; studyThisCompany: string; studyYou: string; studyClose: string;
+        studyScorecard: string; studyScorecardSolo: string; studyScorecardLegend: string; studyThisCompany: string; studyYou: string; studyClose: string;
       };
       blueprint: {
         title: string; intro: string;
@@ -153,6 +154,7 @@ interface UI {
   };
   admin: {
     eyebrow: string; title: string; sub: string;
+    tabDashboard: string; tabConsultations: string;
     loading: string; empty: string; denied: string; deniedSub: string;
     signInTitle: string; signInSub: string; signInCta: string;
     total: string; searchPh: string; allStatuses: string; refresh: string;
@@ -232,6 +234,9 @@ export const I18N: Record<Lang, Strings> = {
         routeCName: "ROUTE C · AGGREGATION", routeCBody: "Compound capital across businesses, own no layer. Durable, but multiple-capped at ~3x.",
         instrumentsTitle: "Eight instruments, worked in order",
         instrumentsSub: "Everything recalculates live as you answer — your Blueprint is the payoff.",
+        attrsTitle: "The 12 attributes",
+        attrsSub: "These twelve attributes are what ABtaker looks at to judge how strong a company really is. When you run a diagnostic, each one is rated from 0 (weak) to 5 (strong). They're organised into three groups — or \"families\" — explained just below. Here is what each attribute means, in plain terms.",
+        attrsNote: "The three families: Position — where you stand in your market (counts for 40% of the score) · Architecture — how your business is built (33%) · Compounding — what keeps growing on its own over time (27%).",
         companiesTitle: "Ninety companies. Three routes.",
         companiesLink: "See all 90 case studies →",
         aboutEyebrow: "What is ABtaker",
@@ -380,6 +385,7 @@ export const I18N: Record<Lang, Strings> = {
             studyVerdict: "Framework verdict",
             studyScorecard: "The 12-attribute scorecard vs yours",
             studyScorecardSolo: "The 12-attribute scorecard",
+            studyScorecardLegend: "The 12 attributes, in three families (Position, Architecture, Compounding), each rated 0 (weak) to 5 (strong). Hover any row to see what it means.",
             studyThisCompany: "This company",
             studyYou: "You",
             studyClose: "Close",
@@ -506,8 +512,10 @@ export const I18N: Record<Lang, Strings> = {
       },
       admin: {
         eyebrow: "ABtaker admin",
-        title: "Consultation requests",
-        sub: "Every session request submitted across the site, newest first.",
+        title: "Admin",
+        sub: "Performance, engagement, and consultation requests across abtaker.com.",
+        tabDashboard: "Dashboard",
+        tabConsultations: "Consultations",
         loading: "Loading requests…",
         empty: "No consultation requests yet.",
         denied: "Admins only",
@@ -563,6 +571,9 @@ export const I18N: Record<Lang, Strings> = {
         routeCName: "المسار ج · التجميع", routeCBody: "راكِم رأس المال عبر الأعمال دون امتلاك أي طبقة. متين، لكن مُضاعفه مُقيَّد عند نحو 3×.",
         instrumentsTitle: "ثماني أدوات، تُستخدم بالترتيب",
         instrumentsSub: "كل شيء يُعاد حسابه فورًا وأنت تجيب — ومخطّطك هو المكافأة.",
+        attrsTitle: "السمات الاثنتا عشرة",
+        attrsSub: "هذه السمات الاثنتا عشرة هي ما ينظر إليه ABtaker ليحكم على مدى قوة الشركة فعلًا. حين تُجري تشخيصًا، تُقيَّم كلٌّ منها من 0 (ضعيف) إلى 5 (قوي). وهي منظَّمة في ثلاث مجموعات — أو «عائلات» — موضّحة أدناه. وفيما يلي معنى كل سمة بعباراتٍ بسيطة.",
+        attrsNote: "العائلات الثلاث: الموقع — أين تقف في سوقك (يمثّل 40% من الدرجة) · البنية — كيف بُني عملك (33%) · المُراكمة — ما يستمر في النمو من تلقاء نفسه مع الوقت (27%).",
         companiesTitle: "تسعون شركة. ثلاثة مسارات.",
         companiesLink: "اطّلع على دراسات الحالة التسعين ←",
         aboutEyebrow: "ما هو ABtaker",
@@ -711,6 +722,7 @@ export const I18N: Record<Lang, Strings> = {
             studyVerdict: "حُكم الإطار",
             studyScorecard: "بطاقة السمات الاثنتَي عشرة مقابل درجاتك",
             studyScorecardSolo: "بطاقة السمات الاثنتَي عشرة",
+            studyScorecardLegend: "السمات الاثنتا عشرة، في ثلاث عائلات (الموقع، والبنية، والمُراكمة)، تُقيَّم كلٌّ منها من 0 (ضعيف) إلى 5 (قوي). مرّر المؤشر على أي صفٍّ لتعرف معناه.",
             studyThisCompany: "هذه الشركة",
             studyYou: "أنت",
             studyClose: "إغلاق",
@@ -837,8 +849,10 @@ export const I18N: Record<Lang, Strings> = {
       },
       admin: {
         eyebrow: "لوحة إدارة ABtaker",
-        title: "طلبات الاستشارة",
-        sub: "كل طلبات الجلسات المُرسَلة عبر الموقع، الأحدث أولًا.",
+        title: "لوحة الإدارة",
+        sub: "الأداء والتفاعل وطلبات الاستشارة عبر abtaker.com.",
+        tabDashboard: "اللوحة",
+        tabConsultations: "الاستشارات",
         loading: "جارٍ تحميل الطلبات…",
         empty: "لا توجد طلبات استشارة بعد.",
         denied: "للمشرفين فقط",

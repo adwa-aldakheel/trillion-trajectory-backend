@@ -1,5 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
+import { ScrollToTop } from "./components/ScrollToTop";
+import { AnalyticsTracker } from "./components/AnalyticsTracker";
 import { useAuth } from "./context/AuthContext";
 import { HomePage } from "./features/home/HomePage";
 import { DiagnosticPage } from "./features/diagnostic/DiagnosticPage";
@@ -22,6 +24,8 @@ function Protected({ children }: { children: JSX.Element }) {
 export default function App() {
   return (
     <Layout>
+      <ScrollToTop />
+      <AnalyticsTracker />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/diagnostic" element={<DiagnosticPage />} />

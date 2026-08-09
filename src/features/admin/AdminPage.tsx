@@ -6,6 +6,9 @@ import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LangContext";
 import { useUI } from "@/context/UIContext";
 import { isAdmin } from "@/lib/admin";
+import { AnalyticsDashboard } from "./AnalyticsDashboard";
+
+type AdminTab = "dashboard" | "consultations";
 
 const STATUS_ORDER: ConsultationStatus[] = ["new", "contacted", "scheduled", "closed"];
 
@@ -23,6 +26,7 @@ export function AdminPage() {
   const { openAuth } = useUI();
   const admin = isAdmin(user?.email);
 
+  const [tab, setTab] = useState<AdminTab>("dashboard");
   const [items, setItems] = useState<ConsultationRequest[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -100,17 +104,45 @@ export function AdminPage() {
 
   return (
     <Container className="py-12">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <Eyebrow>{a.eyebrow}</Eyebrow>
-          <h1 className="font-serif text-3xl text-ink">{a.title}</h1>
-          <p className="mt-1 text-sm text-stone">{a.sub}</p>
-        </div>
-        <div className="text-sm text-stone">
-          {items ? `${items.length} ${a.total}` : ""}
-        </div>
+      <div className="mb-5">
+        <Eyebrow>{a.eyebrow}</Eyebrow>
+        <h1 className="font-serif text-3xl text-ink">{a.title}</h1>
+        <p className="mt-1 text-sm text-stone">{a.sub}</p>
       </div>
 
+      {/* Tab bar */}
+      <div className="mb-6 flex gap-1 border-b border-sand">
+        {([
+          { id: "dashboard", label: a.tabDashboard },
+          { id: "consultations", label: a.tabConsultations },
+        ] as const).map((tb) => (
+          <button
+            key={tb.id}
+            onClick={() => setTab(tb.id)}
+            className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
+              tab === tb.id
+                ? "border-rust text-ink"
+                : "border-transparent text-stone hover:text-ink"
+            }`}
+          >
+            {tb.label}
+            {tb.id === "consultations" && items && items.length > 0 && (
+              <span className="ms-2 rounded-full bg-oat px-2 py-0.5 text-[11px] font-bold text-mud">{items.length}</span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      {tab === "dashboard" ? <AnalyticsDashboard /> : renderInbox()}
+    </Container>
+  );
+
+  // A plain render helper (not a component) so it inlines into the tree above
+  // and the search input keeps focus across re-renders.
+  function renderInbox() {
+    return (
+      <>
+        <div className="mb-3 text-sm text-stone">{items ? `${items.length} ${a.total}` : ""}</div>
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <input
           className="min-w-[220px] flex-1 rounded-lg border border-sand bg-white px-3.5 py-2 text-sm outline-none focus:border-rust"
@@ -192,8 +224,9 @@ export function AdminPage() {
           ))}
         </div>
       )}
-    </Container>
-  );
+      </>
+    );
+  }
 }
 
 function Detail({ label, value }: { label: string; value: string }) {

@@ -8,20 +8,25 @@
 // ─────────────────────────────────────────────────────────────
 
 import type {
+  AnalyticsEventInput, AnalyticsOverview, AnalyticsUser,
   Backend, AuthListener, AuthUser, ConsultationInput, ConsultationRequest,
   ConsultationStatus, Credentials, DiagnosticInput,
   Result, SavedDiagnostic, Session, VerificationChallenge,
 } from "./contract";
+import { buildOverview, type RawAnalyticsEvent } from "./analytics";
 
 const USERS_KEY = "tt.demo.users";
 const SESSION_KEY = "tt.demo.session";
 const DIAG_KEY = "tt.demo.diagnostics";
 const CONSULT_KEY = "tt.demo.consultations";
+const ANALYTICS_KEY = "tt.demo.analytics";
+const ANALYTICS_CAP = 5000; // keep the demo store bounded
 const RECOVERY_KEY = "tt.demo.recovery"; // email awaiting a password reset (demo only)
 
 interface StoredUser extends AuthUser {
   password: string;
   code?: string; // pending verification code (demo only)
+  createdAt?: string; // ISO; added with the analytics dashboard
 }
 
 // A 6-digit demo verification code.
@@ -103,7 +108,7 @@ export function createLocalBackend(): Backend {
         const code = makeCode();
         const user: StoredUser = {
           id: makeId(), email: clean, password, name: name?.trim(), phone: phone.trim(),
-          verified: false, hasEbookAccess: false, code,
+          verified: false, hasEbookAccess: false, code, createdAt: new Date().toISOString(),
         };
         saveUser(user);
         write(SESSION_KEY, user.id);
@@ -275,6 +280,43 @@ export function createLocalBackend(): Backend {
         all[idx] = { ...all[idx], status };
         write(CONSULT_KEY, all);
         return { ok: true, data: null };
+      },
+    },
+
+    // Demo analytics live in this browser only. Events accumulate in
+    // localStorage (bounded), and overview() aggregates them alongside the
+    // demo users + consultations using the same maths as the live backend.
+    analytics: {
+      async track(input: AnalyticsEventInput): Promise<void> {
+        try {
+          const all = read<RawAnalyticsEvent[]>(ANALYTICS_KEY, []);
+          all.push({
+            event: input.event,
+            sessionId: input.sessionId,
+            visitorId: input.visitorId,
+            path: input.path,
+            language: input.language,
+            createdAt: new Date().toISOString(),
+          });
+          // Keep only the most recent events so the demo store can't grow forever.
+          const trimmed = all.length > ANALYTICS_CAP ? all.slice(all.length - ANALYTICS_CAP) : all;
+          write(ANALYTICS_KEY, trimmed);
+        } catch {
+          /* analytics must never break the app */
+        }
+      },
+
+      async overview(days = 30): Promise<Result<AnalyticsOverview>> {
+        const events = read<RawAnalyticsEvent[]>(ANALYTICS_KEY, []);
+        const storedUsers = read<StoredUser[]>(USERS_KEY, []);
+        const users: AnalyticsUser[] = storedUsers.map((u) => ({
+          id: u.id, email: u.email, name: u.name, createdAt: u.createdAt ?? "",
+        }));
+        const consultations = read<ConsultationRequest[]>(CONSULT_KEY, []);
+        return {
+          ok: true,
+          data: buildOverview({ events, users, consultations, days, now: new Date() }),
+        };
       },
     },
   };
