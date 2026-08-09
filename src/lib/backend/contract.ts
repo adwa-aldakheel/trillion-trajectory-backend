@@ -115,7 +115,7 @@ export interface ConsultationInput {
   objective: string;
   /** Free-text brief about the company. */
   brief: string;
-  /** Snapshot of their diagnostic (altitude / ABI / route) if they came from
+  /** Snapshot of their diagnostic (altitude / ALI / route) if they came from
    *  the results page — plain text, purely for the consultant's context. */
   diagnosticContext?: string;
   /** Where the request originated: "results", "consult", or "footer". */

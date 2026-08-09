@@ -65,8 +65,8 @@ export const CHAPTERS: Chapter[] = [
   { id: "ch10", num: "Chapter 10", title: "The Workbooks: From Map to Monday", locked: false, visual: "workbooks", calloutLabel: "The Intel Question, Asked of Yourself", calloutText: "If your Compounding row (W7) is falling while your Position row looks fine, you are not stable — you are Intel in 2015, with roughly a four-year window. The window is only useful if this worksheet is dated and repeated.", paragraphs: [
     "Seven worksheets. Founders and SME leaders: W1-W5. CEOs of established companies: all seven, and W7 quarterly. The companion instrument computes scores, gates and ceilings automatically — these pages are for thinking, which spreadsheets are bad at. Every worksheet below is live in the Diagnostic tab.",
   ] },
-  { id: "ch11", num: "Chapter 11", title: "Resources and Appendix", locked: true, visual: "glossary", calloutLabel: "The Validation Roadmap", calloutText: "Lock definitions and a scoring manual. Run inter-rater reliability with five to seven blind raters on thirty companies (target Krippendorff's alpha > 0.75). Score everything as of 2015 on 2015 information only, and report whether ABI predicted the 2025 club. Run confirmatory factor analysis of the three families against Porter, VRIO, 7 Powers and the power curve. No body certifies frameworks; instruments earn validation.", paragraphs: [
-    "All figures are approximate, drawn from public market data and latest-fiscal-year revenues. ABI scores are indicative judgements pending the measurement protocol. For readers taking the framework toward institutional standing: lock definitions and a scoring manual, run inter-rater reliability with blind raters, score everything retrospectively as of 2015, and run confirmatory factor analysis of the three families against Porter, VRIO, 7 Powers and the power curve.",
+  { id: "ch11", num: "Chapter 11", title: "Resources and Appendix", locked: true, visual: "glossary", calloutLabel: "The Validation Roadmap", calloutText: "Lock definitions and a scoring manual. Run inter-rater reliability with five to seven blind raters on thirty companies (target Krippendorff's alpha > 0.75). Score everything as of 2015 on 2015 information only, and report whether ALI predicted the 2025 club. Run confirmatory factor analysis of the three families against Porter, VRIO, 7 Powers and the power curve. No body certifies frameworks; instruments earn validation.", paragraphs: [
+    "All figures are approximate, drawn from public market data and latest-fiscal-year revenues. ALI scores are indicative judgements pending the measurement protocol. For readers taking the framework toward institutional standing: lock definitions and a scoring manual, run inter-rater reliability with blind raters, score everything retrospectively as of 2015, and run confirmatory factor analysis of the three families against Porter, VRIO, 7 Powers and the power curve.",
   ] },
 ];
 
@@ -88,7 +88,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   { term: "Hub", def: "A layer third parties must transact through to reach a market, with its own economics and asymmetric switching costs." },
   { term: "Aperture Moment", def: "The decision to open a fully-monetised asset for third parties to build on, exchanging margin for a toll." },
   { term: "Route A / B / C", def: "Orchestration (climb the levels) / Constraint (own a scarce node at max control) / Aggregation (compound capital, own no layer)." },
-  { term: "ABI", def: "ABtaker Index: the 0-100 weighted attribute score, subject to gates." },
+  { term: "ALI", def: "Altitude Index: the 0-100 weighted attribute score, subject to gates." },
   { term: "Bubble flag", def: "A12 ≥ 4.5 with mean(A1, A4) < 3 — narrative exceeding position; the instrument returns a warning, not a score." },
   { term: "Economic profit", def: "(ROIC − WACC) × invested capital — the primary dependent variable; ~$40B/yr sustained supports ~$1T." },
 ];

@@ -1,124 +1,54 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Radar } from "@/components/Radar";
 import { ConsultCta } from "@/components/ConsultCta";
+import { CaseStudyModal } from "@/components/CaseStudyModal";
 import { useLang } from "@/context/LangContext";
 import { useContent } from "@/lib/i18n/useContent";
-import { computeDiagnosis } from "@/lib/engine";
+import type { CasebankEntry, CaseGroup, CaseRoute } from "@/lib/data/casebank";
+
+const ROUTE_COLOR: Record<CaseRoute, string> = {
+  A: "#4A33EE", B: "#002AAD", C: "#7A5AF8", none: "#6E7191", bubble: "#E5484D",
+};
+
+/** A company is in the Trillion Club when its standing is quoted in $-trillions. */
+const isTrillion = (standing: string): boolean => /\$\s*~?\s*[\d.]+\s*T\b/.test(standing);
+
+type StudyFilter = CaseGroup | "all" | "trillion";
 
 export function LibraryPage() {
   const navigate = useNavigate();
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const l = t.ui.lib;
   const c = useContent();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const analyzed = useMemo(
-    () => c.caseLibrary.map((entry) => ({ ...entry, analysis: computeDiagnosis(entry.scores, entry.altitude, c) })),
-    [c],
-  );
-  const trillion = analyzed.filter((x) => x.scale === "trillion");
-  const watchlist = analyzed.filter((x) => x.scale === "watchlist");
-  const active = analyzed.find((x) => x.id === selectedId) ?? null;
+  // The Case Studies library — the 90-company casebank, filterable.
+  const [studyEntry, setStudyEntry] = useState<CasebankEntry | null>(null);
+  const [csSearch, setCsSearch] = useState("");
+  const [csGroup, setCsGroup] = useState<StudyFilter>("all");
+  const [csRoute, setCsRoute] = useState<CaseRoute | "all">("all");
 
-  // ── Case-study detail view ─────────────────────────────
-  if (active) {
-    const a = active.analysis;
-    const sentence =
-      lang === "ar"
-        ? `تعمل ${active.name} في المستوى ${active.altitude} بمؤشّر ABtaker يبلغ ${a.tti.score}/100 (فئة ${a.tti.tier}) على المسار ${a.route.label}.`
-        : `${active.name} operates at Level ${active.altitude} with an ABtaker Index of ${a.tti.score}/100 (${a.tti.tier} tier) on Route ${a.route.label}.`;
-    return (
-      <div className="mx-auto w-full max-w-[1000px] px-5 py-10 sm:px-10">
-        <button onClick={() => setSelectedId(null)} className="mb-5 text-[13px] font-semibold text-stone hover:text-ink">
-          {l.back}
-        </button>
+  const groupOpts: { key: StudyFilter; label: string }[] = [
+    { key: "all", label: l.csAll },
+    { key: "trillion", label: l.trillionClub },
+    { key: "listed-success", label: l.csListedSuccess },
+    { key: "listed-failure", label: l.csListedFailure },
+    { key: "venture-success", label: l.csVentureSuccess },
+    { key: "venture-failure", label: l.csVentureFailure },
+  ];
+  const ROUTE_ORDER: CaseRoute[] = ["A", "B", "C", "none", "bubble"];
+  const routesPresent = ROUTE_ORDER.filter((r) => c.casebank.some((e) => e.route === r));
 
-        <div className="mb-6 rounded-[18px] bg-ink px-9 py-8">
-          <span className="mb-4 inline-block rounded-full bg-gold px-3.5 py-[5px] text-xs font-bold text-ink">
-            {a.tti.tier} · ABI {a.tti.score}/100
-          </span>
-          <div className="mb-2 font-serif text-[30px] font-semibold text-paper">{active.name}</div>
-          <div className="mb-4 text-sm text-wheat">{active.sector} · {active.founded}</div>
-          <div className="max-w-[760px] font-serif text-[17px] leading-[1.5] text-paper">{sentence}</div>
-        </div>
-
-        <div className="mb-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { label: l.altitudeStat, value: `L${active.altitude}`, color: "#010126" },
-            { label: l.routeStat, value: a.route.label, color: a.route.color },
-            { label: l.marketCapStat, value: active.marketCap, color: "#010126" },
-            { label: l.revenueStat, value: active.revenue, color: "#010126" },
-          ].map((s) => (
-            <div key={s.label} className="rounded-[14px] border border-sand bg-white p-[18px]">
-              <div className="mb-1.5 text-xs text-stone">{s.label}</div>
-              <div className="text-[18px] font-bold" style={{ color: s.color }}>{s.value}</div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mb-6 rounded-2xl border border-sand bg-white p-[26px]">
-          <div className="mb-5 font-serif text-[20px] font-semibold text-ink">{l.positioning12}</div>
-          <div className="flex justify-center"><Radar diagnosis={a} size={360} fill="rgba(74,51,238,0.22)" /></div>
-          <div className="mt-5 grid gap-x-5 gap-y-2 border-t border-sand pt-4 sm:grid-cols-2 lg:grid-cols-3">
-            {a.radarLegend.map((rl) => (
-              <div key={rl.code} className="flex items-center justify-between text-xs">
-                <span className="mr-1.5 font-bold" style={{ color: rl.familyColor }}>{rl.code}</span>
-                <span className="flex-1 text-mud">{rl.name}</span>
-                <span className="ml-2 font-bold text-ink">{rl.score}/5</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mb-6 rounded-2xl border border-sand bg-white p-[26px]">
-          <div className="mb-4 font-serif text-[20px] font-semibold text-ink">{l.analysis}</div>
-          {active.narrative.map((p, i) => (
-            <p key={i} className="mb-4 text-[15px] leading-[1.75] text-ink">{p}</p>
-          ))}
-          <div className="mt-2 text-[11px] text-stone">{l.disclaimer}</div>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-2">
-          <div className="rounded-2xl border border-sand bg-white p-6">
-            <div className="mb-1.5 font-serif text-[18px] font-semibold text-clay">{l.bindingConstraints}</div>
-            {a.weakest.map((g) => (
-              <div key={g.code} className="border-t border-oat py-3.5">
-                <div className="mb-1 text-sm font-bold text-ink">{g.code} · {g.name} — {g.score}/5</div>
-                <div className="text-[13px] leading-[1.5] text-clay">{g.fixAdvice}</div>
-              </div>
-            ))}
-          </div>
-          <div className="rounded-2xl border border-sand bg-white p-6">
-            <div className="mb-1.5 font-serif text-[18px] font-semibold text-teal">{l.theEngine}</div>
-            {a.strongest.map((g) => (
-              <div key={g.code} className="border-t border-oat py-3.5">
-                <div className="mb-1 text-sm font-bold text-ink">{g.code} · {g.name} — {g.score}/5</div>
-                <div className="text-[13px] leading-[1.5] text-teal">{g.retainAdvice}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <ConsultCta className="mt-6" />
-      </div>
+  const filteredStudies = useMemo(() => {
+    const q = csSearch.trim().toLowerCase();
+    return c.casebank.filter(
+      (e) =>
+        (csGroup === "all" || (csGroup === "trillion" ? isTrillion(e.standing) : e.group === csGroup)) &&
+        (csRoute === "all" || e.route === csRoute) &&
+        (q === "" || e.name.toLowerCase().includes(q)),
     );
-  }
-
-  // ── Library list view ──────────────────────────────────
-  const caseCard = (x: (typeof analyzed)[number]) => (
-    <button key={x.id} onClick={() => setSelectedId(x.id)} className="rounded-[14px] border border-sand bg-white p-[22px] text-left"
-      style={{ borderTop: `4px solid ${x.analysis.route.color}` }}>
-      <div className="mb-1 font-serif text-[18px] font-bold text-ink">{x.name}</div>
-      <div className="mb-3 text-xs text-stone">{x.sector} · {x.marketCap}</div>
-      <div className="mb-3 flex flex-wrap gap-2">
-        <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-bold">L{x.altitude}</span>
-        <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-bold">ABI {x.analysis.tti.score}</span>
-        <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-bold" style={{ color: x.analysis.route.color }}>{x.analysis.route.label}</span>
-      </div>
-      <div className="text-[13px] font-bold text-rust">{l.readFull}</div>
-    </button>
-  );
+  }, [c.casebank, csSearch, csGroup, csRoute]);
+  const filtersActive = csSearch !== "" || csGroup !== "all" || csRoute !== "all";
+  const clearFilters = () => { setCsSearch(""); setCsGroup("all"); setCsRoute("all"); };
 
   return (
     <div className="mx-auto w-full max-w-content px-5 py-10 sm:px-10">
@@ -136,14 +66,69 @@ export function LibraryPage() {
         ))}
       </div>
 
-      <h2 className="mb-2 font-serif text-[26px] font-semibold text-ink">{l.caseLibrary}</h2>
-      <p className="mb-7 max-w-[720px] text-[15px] text-mud">{l.caseLibrarySub}</p>
+      {/* ══ CASE STUDIES — the 90-company casebank, filterable ══ */}
+      <h2 className="mb-2 font-serif text-[26px] font-semibold text-ink">{l.caseStudies}</h2>
+      <p className="mb-5 max-w-[760px] text-[15px] leading-[1.6] text-mud">{l.caseStudiesSub}</p>
 
-      <div className="mb-4 text-[13px] font-bold uppercase tracking-[0.06em] text-stone">{l.trillionClub}</div>
-      <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{trillion.map(caseCard)}</div>
+      <div className="mb-6 flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          {groupOpts.map((g) => (
+            <button key={g.key} onClick={() => setCsGroup(g.key)}
+              className="rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition"
+              style={{
+                borderColor: csGroup === g.key ? "#010126" : "#E2E4F2",
+                background: csGroup === g.key ? "#010126" : "transparent",
+                color: csGroup === g.key ? "#F4F5FA" : "#3D3D54",
+              }}>
+              {g.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <input value={csSearch} onChange={(e) => setCsSearch(e.target.value)} placeholder={l.csSearch}
+            className="min-w-[220px] flex-1 rounded-lg border border-sand px-3 py-2 text-sm outline-none focus:border-rust" />
+          <select value={csRoute} onChange={(e) => setCsRoute(e.target.value as CaseRoute | "all")}
+            className="rounded-lg border border-sand bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rust">
+            <option value="all">{l.csAllRoutes}</option>
+            {routesPresent.map((r) => (<option key={r} value={r}>{c.phrases.routeLabel[r]}</option>))}
+          </select>
+          <span className="text-[13px] font-semibold text-stone">{filteredStudies.length} {l.csCompanies}</span>
+          {filtersActive && (
+            <button onClick={clearFilters} className="text-[13px] font-semibold text-rust hover:underline">{l.csClear}</button>
+          )}
+        </div>
+      </div>
 
-      <div className="mb-4 text-[13px] font-bold uppercase tracking-[0.06em] text-stone">{l.watchlist}</div>
-      <div className="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{watchlist.map(caseCard)}</div>
+      {filteredStudies.length === 0 ? (
+        <div className="mb-12 rounded-xl border border-dashed border-sand bg-paper/40 px-5 py-10 text-center text-[14px] text-stone">{l.csNoResults}</div>
+      ) : (
+        <div className="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredStudies.map((e) => {
+            const oc = e.outcome === "success" ? "#00A86B" : "#E5484D";
+            return (
+              <button key={e.id} onClick={() => setStudyEntry(e)}
+                className="rounded-[14px] border border-sand bg-white p-5 text-left transition hover:border-ink/30 hover:shadow-sm"
+                style={{ borderTop: `4px solid ${oc}` }}>
+                <div className="mb-0.5 font-serif text-[17px] font-bold text-ink">{e.name}</div>
+                <div className="mb-2.5 text-[11px] text-stone">{e.sector}</div>
+                <div className="mb-3 text-[12.5px] leading-[1.45] text-mud">{e.thesis}</div>
+                <div className="flex flex-wrap gap-2">
+                  <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-bold text-ink">L{e.altitude}</span>
+                  <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-bold text-ink">ALI {e.abi}</span>
+                  <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-bold" style={{ color: ROUTE_COLOR[e.route] }}>{c.phrases.routeLabel[e.route]}</span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {studyEntry && (
+        <CaseStudyModal
+          entry={studyEntry} attrMeta={c.attrMeta} routeLabel={c.phrases.routeLabel[studyEntry.route]}
+          v={t.ui.results.v2} onClose={() => setStudyEntry(null)}
+        />
+      )}
 
       <ConsultCta />
     </div>

@@ -2,7 +2,7 @@
 // The Altitude Casebank — 90 companies diagnosed to case standard
 // against the framework (25 listed successes, 25 listed failures,
 // 20 venture successes, 20 venture failures). Each carries its
-// 12-attribute vector, altitude, diagnosed route, ABtaker Index and a
+// 12-attribute vector, altitude, diagnosed route, Altitude Index and a
 // one-line thesis. The Shadow Match instrument finds a user's nearest
 // shapes here by Manhattan distance across the twelve scores.
 // Source: the ABtaker Casebank (Sections 1–4). English is canonical.

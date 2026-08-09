@@ -9,11 +9,11 @@ import {
   familyNarratives, priorities, nextMove, flagChips, resultsLadder, matrixPosition,
   computeRouteStudio, computeCeilingV2, shadowPair, shadowDistance, type CeilingV2,
 } from "@/lib/engine";
-import type { AttrCode, AttrMeta } from "@/lib/data/framework";
+import type { AttrCode } from "@/lib/data/framework";
 import type { RoutePlayId } from "@/lib/data/routes";
-import type { Scores } from "@/lib/data/cases";
 import type { CasebankEntry } from "@/lib/data/casebank";
 import { CASEBANK_STUDIES } from "@/lib/data/casebankStudies";
+import { CaseStudyModal, type V2Strings } from "@/components/CaseStudyModal";
 
 const MATRIX_REFS = [
   { name: "NVIDIA", left: "100%", top: "0%", color: "#4A33EE", labelTop: "-6%" },
@@ -89,7 +89,7 @@ export function ResultsPage() {
     : `${v.studio.building} — ${studio.gatesPassed} ${v.studio.gatesOf}`;
 
   const diagnosticContext =
-    `L${altitude.level} · ${altitude.name} · ABI ${diagnosis.tti.score}/100 · ` +
+    `L${altitude.level} · ${altitude.name} · ALI ${diagnosis.tti.score}/100 · ` +
     `${r.route}: ${diagnosis.route.label}` +
     (ceiling ? ` · ${r.ceiling}: ${money(ceiling.ownedCeilingB)}` : "");
   const goConsult = () =>
@@ -125,7 +125,7 @@ export function ResultsPage() {
     <div className="mx-auto w-full max-w-content px-5 py-10 sm:px-10">
       <div className="mb-6 rounded-[18px] bg-ink px-9 py-8">
         <span className="mb-4 inline-block rounded-full bg-gold px-3.5 py-[5px] text-xs font-bold text-ink">
-          {diagnosis.tti.tier} · ABI {diagnosis.tti.score}/100
+          {diagnosis.tti.tier} · ALI {diagnosis.tti.score}/100
         </span>
         <div className="mb-5 max-w-[820px] font-serif text-[22px] leading-relaxed text-paper">
           {diagnosisSentence(altitude, diagnosis, c)}
@@ -168,7 +168,7 @@ export function ResultsPage() {
         ))}
       </div>
 
-      {/* How the ABI score is built */}
+      {/* How the ALI score is built */}
       <div className="mb-6 rounded-[14px] border border-sand bg-oat/40 p-4">
         <div className="mb-1 text-xs font-bold uppercase tracking-[0.1em] text-rust">{r.explain.abiHowTitle}</div>
         <div className="max-w-3xl text-[13px] leading-[1.55] text-mud">{r.explain.abiHowBody}</div>
@@ -681,8 +681,6 @@ function WaterRow({ label, value, hint }: { label: string; value: string; hint?:
   );
 }
 
-type V2Strings = import("@/lib/i18n/strings").Strings["ui"]["results"]["v2"];
-
 type ShadowCardProps = {
   shadow: ReturnType<typeof shadowPair>["success"];
   label: string; color: string; routeLabel: string;
@@ -713,104 +711,6 @@ function ShadowCard({ shadow, label, color, routeLabel, v, onOpen }: ShadowCardP
         {hasStudy && <span className="ml-auto font-sans font-semibold text-rust">{v.shadows.clickHint} →</span>}
       </div>
     </button>
-  );
-}
-
-function CaseStudyModal({
-  entry, userScores, distance, attrMeta, routeLabel, v, onClose,
-}: {
-  entry: CasebankEntry; userScores: Scores; distance: number;
-  attrMeta: AttrMeta[]; routeLabel: string; v: V2Strings; onClose: () => void;
-}) {
-  const study = CASEBANK_STUDIES[entry.id];
-  const outcomeColor = entry.outcome === "success" ? "#00A86B" : "#E5484D";
-
-  // Close on Escape.
-  useEffect(() => {
-    const onKey = (ev: KeyboardEvent) => ev.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  if (!study) return null;
-  return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/60 p-4 sm:p-8" onClick={onClose}>
-      <div className="my-auto w-full max-w-2xl rounded-2xl bg-white shadow-2xl" onClick={(ev) => ev.stopPropagation()}>
-        {/* Header */}
-        <div className="sticky top-0 flex items-start justify-between gap-4 rounded-t-2xl border-b border-sand bg-white px-6 py-4" style={{ borderTop: `4px solid ${outcomeColor}` }}>
-          <div>
-            <div className="font-serif text-[22px] font-bold text-ink">{entry.name}</div>
-            <div className="mt-0.5 text-[12px] text-stone">{entry.sector} · {entry.standing}</div>
-          </div>
-          <button onClick={onClose} className="flex-none rounded-lg border border-sand px-3 py-1.5 text-[12px] font-semibold text-mud hover:bg-paper">{v.shadows.studyClose} ✕</button>
-        </div>
-
-        <div className="px-6 py-5">
-          {/* Snapshot chips */}
-          <div className="mb-4 flex flex-wrap gap-2 font-mono text-[11px]">
-            <span className="rounded-full bg-paper px-2.5 py-1 text-ink">{v.shadows.alt} L{entry.altitude}</span>
-            <span className="rounded-full bg-paper px-2.5 py-1 text-ink">{v.shadows.abi} {entry.abi}</span>
-            <span className="rounded-full bg-paper px-2.5 py-1 text-ink">{v.shadows.route} {routeLabel}</span>
-            <span className="rounded-full px-2.5 py-1 font-sans font-semibold text-white" style={{ background: outcomeColor }}>{v.shadows.distance} {distance} {v.shadows.distanceMax}</span>
-          </div>
-
-          <div className="mb-4 font-serif text-[16px] italic leading-snug text-ink">{entry.thesis}</div>
-
-          <Section label={v.shadows.studyBusiness}>{study.business}</Section>
-          <Section label={v.shadows.studyDecisive}>{study.decisive}</Section>
-          <Section label={v.shadows.studyVerdict} highlight={outcomeColor}>{study.verdict}</Section>
-
-          {/* Metrics */}
-          {study.metrics.length > 0 && (
-            <div className="mb-4 grid gap-x-5 gap-y-2 rounded-xl border border-sand bg-oat/30 p-4 sm:grid-cols-2">
-              {study.metrics.map((m) => (
-                <div key={m.label}>
-                  <div className="text-[10.5px] font-bold uppercase tracking-wide text-stone">{m.label}</div>
-                  <div className="text-[13px] font-semibold text-ink">{m.figure}</div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Scorecard vs you */}
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.08em] text-stone">{v.shadows.studyScorecard}</div>
-          <div className="mb-2 flex gap-4 text-[11px]">
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: outcomeColor }} />{v.shadows.studyThisCompany}</span>
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-ink" />{v.shadows.studyYou}</span>
-          </div>
-          <div className="space-y-1.5">
-            {attrMeta.map((a) => (
-              <div key={a.code} className="flex items-center gap-2 text-[11px]">
-                <span className="w-8 flex-none font-mono font-bold text-stone">{a.code}</span>
-                <span className="hidden w-40 flex-none truncate text-mud sm:block">{a.name}</span>
-                <div className="flex flex-1 flex-col gap-1">
-                  <Bar value={entry.scores[a.code]} color={outcomeColor} />
-                  <Bar value={userScores[a.code]} color="#010126" />
-                </div>
-                <span className="w-14 flex-none text-right font-mono text-stone">{entry.scores[a.code]} · {userScores[a.code]}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Section({ label, children, highlight }: { label: string; children: React.ReactNode; highlight?: string }) {
-  return (
-    <div className="mb-4">
-      <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.08em]" style={{ color: highlight ?? "#6E7191" }}>{label}</div>
-      <div className="text-[13.5px] leading-[1.6] text-mud">{children}</div>
-    </div>
-  );
-}
-
-function Bar({ value, color }: { value: number; color: string }) {
-  return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-paper">
-      <div className="h-full rounded-full" style={{ width: `${(value / 5) * 100}%`, background: color }} />
-    </div>
   );
 }
 

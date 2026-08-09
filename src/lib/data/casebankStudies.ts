@@ -503,7 +503,7 @@ export const CASEBANK_STUDIES: Record<string, CasebankStudy> = {
   "ftx": {
     business: "FTX was a centralised crypto derivatives and spot exchange: it matched trades and took a published maker-taker fee, running its own matching engine, cross-margin risk engine, mobile app, API, lending book and wallet in-house. Money flowed from traders — trading fees, liquidation fees, borrow-lend spread, a 1% merchant fee on FTX Pay — into FTX, with a third of all exchange fees committed to buying and burning FTT, its native token. Alongside it sat Alameda Research, a proprietary trading firm roughly 90% owned by Bankman-Fried, which was both the exchange's largest liquidity provider and, secretly, the recipient of customer deposits.",
     decisive: "31 July 2019 — a single line of code exempts Alameda from the liquidation engine FTX marketed as its core innovation.",
-    verdict: "Level 4, Route A, ABI 70 — and bankrupt in nine days. The architecture was real and load-bearing for 1.39 million users. The foundation beneath it was fabricated, and no altitude instrument reads foundations.",
+    verdict: "Level 4, Route A, ALI 70 — and bankrupt in nine days. The architecture was real and load-bearing for 1.39 million users. The foundation beneath it was fabricated, and no altitude instrument reads foundations.",
     metrics: [{ label: "Peak valuation, Jan 2022", figure: "$32B" }, { label: "2021 spot volume", figure: "$719B" }, { label: "FY2021 revenue from real fees", figure: "$1.02B" }, { label: "Peak to Chapter 11", figure: "9 days" }],
   },
   "vice-media": {

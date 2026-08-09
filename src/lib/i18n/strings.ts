@@ -105,7 +105,7 @@ interface UI {
         distance: string; alt: string; abi: string; route: string; seeAll: string;
         distanceExplain: string; distanceMax: string; clickHint: string;
         studyBusiness: string; studyDecisive: string; studyVerdict: string;
-        studyScorecard: string; studyThisCompany: string; studyYou: string; studyClose: string;
+        studyScorecard: string; studyScorecardSolo: string; studyThisCompany: string; studyYou: string; studyClose: string;
       };
       blueprint: {
         title: string; intro: string;
@@ -160,6 +160,10 @@ interface UI {
     trillionClub: string; watchlist: string; readFull: string; back: string;
     positioning12: string; analysis: string; disclaimer: string; bindingConstraints: string; theEngine: string;
     altitudeStat: string; routeStat: string; marketCapStat: string; revenueStat: string;
+    // The Case Studies grid (the 90-company casebank) + its filters.
+    caseStudies: string; caseStudiesSub: string; csSearch: string;
+    csAll: string; csListedSuccess: string; csListedFailure: string; csVentureSuccess: string; csVentureFailure: string;
+    csAllRoutes: string; csCompanies: string; csNoResults: string; csClear: string;
   };
   ebook: {
     title: string; subtitle: string; download: string; locked: string;
@@ -235,19 +239,19 @@ export const I18N: Record<Lang, Strings> = {
         ctaButton: "Take the free Altitude Locator",
       },
       diag: {
-        step1Label: "Step 1 of 2 · Altitude Locator", step2Label: "Step 2 of 2 · ABI Scorecard",
+        step1Label: "Step 1 of 2 · Altitude Locator", step2Label: "Step 2 of 2 · ALI Scorecard",
         step1Title: "WHERE are you?", step2Title: "HOW STRONG are you?",
-        yourAltitude: "YOUR ALTITUDE", unlock: "Unlock the full ABtaker Index →",
+        yourAltitude: "YOUR ALTITUDE", unlock: "Unlock the full Altitude Index →",
         backToLocator: "← Back to the Locator", seeDiagnosis: "See my full diagnosis →",
         yes: "Yes", no: "No",
         evidencePlaceholder: "Your evidence (required — if you can't fill it, the answer is No)",
         showGuidance: "Show guidance",
         saveThis: "Save this diagnostic", diagNamePlaceholder: "Diagnostic name", companyPlaceholder: "Company being assessed",
         save: "Save", saving: "Saving…",
-        liveRead: "Live read", altitude: "Altitude", index: "ABtaker Index",
+        liveRead: "Live read", altitude: "Altitude", index: "Altitude Index",
       },
       results: {
-        exportPdf: "Export as PDF", altitude: "ALTITUDE", indexLabel: "ABI (0-100)", route: "ROUTE", ceiling: "CEILING",
+        exportPdf: "Export as PDF", altitude: "ALTITUDE", indexLabel: "ALI (0-100)", route: "ROUTE", ceiling: "CEILING",
         positioning: "Your positioning", radar: "Radar", ladder: "Ladder", routeMap: "Route Map",
         familyDiagnosis: "Family diagnosis", bindingConstraints: "Binding constraints — fix these first", yourEngine: "Your engine — protect these",
         aimFor: "Aim for", fix: "Fix", operatingAt: "Operating at", retain: "Retain",
@@ -280,10 +284,10 @@ export const I18N: Record<Lang, Strings> = {
           abiHint: "HOW STRONG you are at that level: a 0–100 score across the 12 attributes.",
           routeHint: "The path your position implies to the top — A, B, C, or none locked in yet.",
           ceilingHint: "What your position could realistically be worth at full potential.",
-          abiHowTitle: "How your ABI is built",
-          abiHowBody: "Your 12 attribute scores (each 0–5) roll up into three families, then into one 0–100 index — weighted Position 40%, Architecture 33%, Compounding 27%, because a defensible position is worth more than either engine alone. Tiers: Base Camp (under 30) · The Climb (30) · Contender (50) · Ascendant (70) · Summit (85+). Altitude tells you where you stand; the ABI tells you how strongly you hold it.",
+          abiHowTitle: "How your ALI is built",
+          abiHowBody: "Your 12 attribute scores (each 0–5) roll up into three families, then into one 0–100 index — weighted Position 40%, Architecture 33%, Compounding 27%, because a defensible position is worth more than either engine alone. Tiers: Base Camp (under 30) · The Climb (30) · Contender (50) · Ascendant (70) · Summit (85+). Altitude tells you where you stand; the ALI tells you how strongly you hold it.",
           radarHint: "Hover any point to see its attribute and score. The further a point sits from the centre, the stronger that attribute.",
-          familyIntro: "Your 12 attributes group into three families. Each family's average feeds the ABI, and the verdict below is set by that average — a strength at 4.0+, developing from 2.5, the binding drag below that. In a developing family, the single weakest attribute is named as where to start.",
+          familyIntro: "Your 12 attributes group into three families. Each family's average feeds the ALI, and the verdict below is set by that average — a strength at 4.0+, developing from 2.5, the binding drag below that. In a developing family, the single weakest attribute is named as where to start.",
           familyPositionWhat: "Position (A1–A4) — how defensible your place in the market is: bottleneck control, market pull, reach, capital.",
           familyArchitectureWhat: "Architecture (A5–A8) — whether you're a layer others build on: hub machinery, distribution, ecosystem, account depth.",
           familyCompoundingWhat: "Compounding (A9–A12) — whether advantage grows on its own: recurring economics, learning loops, adjacency, narrative.",
@@ -348,7 +352,7 @@ export const I18N: Record<Lang, Strings> = {
             intro: "Your closest shapes in the 90-company casebank, by distance across the twelve attributes. Shape is not destiny — it is the outside view.",
             nearestSuccess: "Nearest success — study how it built and defends the layer",
             nearestCaution: "Nearest cautionary tale — the error your shape is prone to",
-            distance: "distance", alt: "Altitude", abi: "ABI", route: "Route",
+            distance: "distance", alt: "Altitude", abi: "ALI", route: "Route",
             seeAll: "See the full casebank →",
             distanceExplain: "Distance is the total gap across all twelve of your 0–5 scores — add up how far each attribute differs. 0 means an identical shape; 60 is the opposite. The lower the number, the more your scorecards rhyme.",
             distanceMax: "of 60",
@@ -357,6 +361,7 @@ export const I18N: Record<Lang, Strings> = {
             studyDecisive: "The decisive moment",
             studyVerdict: "Framework verdict",
             studyScorecard: "The 12-attribute scorecard vs yours",
+            studyScorecardSolo: "The 12-attribute scorecard",
             studyThisCompany: "This company",
             studyYou: "You",
             studyClose: "Close",
@@ -397,6 +402,12 @@ export const I18N: Record<Lang, Strings> = {
         disclaimer: "Financials and scores are indicative estimates for illustration, in keeping with the framework's own standard of expert judgement pending measured verification.",
         bindingConstraints: "Binding constraints", theEngine: "The engine",
         altitudeStat: "ALTITUDE", routeStat: "ROUTE", marketCapStat: "EST. MARKET CAP", revenueStat: "EST. REVENUE",
+        caseStudies: "Case Studies",
+        caseStudiesSub: "Ninety companies diagnosed to case standard against the framework — listed and venture, successes and cautionary tales. Filter by outcome or route, or search by name, and open any one for the full read: the business, the decisive moment, the framework verdict, and its 12-attribute scorecard.",
+        csSearch: "Search by company name…",
+        csAll: "All", csListedSuccess: "Listed successes", csListedFailure: "Listed failures",
+        csVentureSuccess: "Venture successes", csVentureFailure: "Venture failures",
+        csAllRoutes: "All routes", csCompanies: "companies", csNoResults: "No companies match these filters.", csClear: "Clear filters",
       },
       ebook: {
         title: "ABtaker", subtitle: "The Altitude Advantage — Mini-Book", download: "⬇ Download full e-book (PDF)", locked: "🔒 Locked",
@@ -407,7 +418,7 @@ export const I18N: Record<Lang, Strings> = {
       dash: {
         account: "Your account", title: "My diagnostics", newDiagnostic: "+ New diagnostic", loading: "Loading…",
         empty: "You haven't saved any diagnostics yet.", startFirst: "Start your first one →",
-        view: "View", edit: "Edit", delete: "Delete", altitude: "Altitude", index: "ABI",
+        view: "View", edit: "Edit", delete: "Delete", altitude: "Altitude", index: "ALI",
       },
       auth: {
         join: "Join ABtaker", welcome: "Welcome back", verifyEyebrow: "Verify your account",
@@ -547,19 +558,19 @@ export const I18N: Record<Lang, Strings> = {
         ctaButton: "ابدأ محدّد الارتفاع مجانًا",
       },
       diag: {
-        step1Label: "الخطوة 1 من 2 · محدّد الارتفاع", step2Label: "الخطوة 2 من 2 · بطاقة تقييم ABI",
+        step1Label: "الخطوة 1 من 2 · محدّد الارتفاع", step2Label: "الخطوة 2 من 2 · بطاقة تقييم ALI",
         step1Title: "أين تقف؟", step2Title: "ما مدى قوّتك؟",
-        yourAltitude: "ارتفاعك", unlock: "افتح مؤشّر ABtaker الكامل ←",
+        yourAltitude: "ارتفاعك", unlock: "افتح مؤشّر الارتفاع الكامل ←",
         backToLocator: "→ العودة إلى المحدّد", seeDiagnosis: "شاهد تشخيصي الكامل ←",
         yes: "نعم", no: "لا",
         evidencePlaceholder: "دليلك (مطلوب — إن لم تستطع تعبئته، فالإجابة لا)",
         showGuidance: "عرض الإرشاد",
         saveThis: "احفظ هذا التشخيص", diagNamePlaceholder: "اسم التشخيص", companyPlaceholder: "الشركة قيد التقييم",
         save: "حفظ", saving: "جارٍ الحفظ…",
-        liveRead: "القراءة الحيّة", altitude: "الارتفاع", index: "مؤشّر ABtaker",
+        liveRead: "القراءة الحيّة", altitude: "الارتفاع", index: "مؤشّر الارتفاع",
       },
       results: {
-        exportPdf: "تصدير PDF", altitude: "الارتفاع", indexLabel: "ABI (0-100)", route: "المسار", ceiling: "السقف",
+        exportPdf: "تصدير PDF", altitude: "الارتفاع", indexLabel: "ALI (0-100)", route: "المسار", ceiling: "السقف",
         positioning: "موقعك", radar: "الرادار", ladder: "السلّم", routeMap: "خريطة المسار",
         familyDiagnosis: "تشخيص العائلات", bindingConstraints: "القيود المُلزِمة — أصلِحها أولًا", yourEngine: "محرّكك — احمِ هذه",
         aimFor: "استهدِف", fix: "الإصلاح", operatingAt: "يعمل عند", retain: "حافِظ",
@@ -592,10 +603,10 @@ export const I18N: Record<Lang, Strings> = {
           abiHint: "ما مدى قوّتك عند ذلك المستوى: درجة من 0 إلى 100 عبر السمات الاثنتي عشرة.",
           routeHint: "المسار الذي يشير إليه موقعك نحو القمّة — أ أو ب أو ج، أو لا شيء بعد.",
           ceilingHint: "القيمة التي يمكن لموقعك أن يبلغها واقعيًا عند كامل إمكاناته.",
-          abiHowTitle: "كيف يُبنى مؤشّر ABI",
-          abiHowBody: "تتجمّع درجات سماتك الاثنتي عشرة (كلٌّ من 0 إلى 5) في ثلاث عائلات، ثم في مؤشّرٍ واحد من 0 إلى 100 — بأوزان: الموقع 40٪، البنية 33٪، التراكم 27٪، لأن الموقع القابل للدفاع أثمن من أي محرّك بمفرده. الفئات: المخيّم الأساسي (دون 30) · الصعود (30) · المنافِس (50) · الصاعد (70) · القمّة (85+). الارتفاع يخبرك أين تقف؛ ومؤشّر ABI يخبرك بمدى تمسّكك بموقعك.",
+          abiHowTitle: "كيف يُبنى مؤشّر ALI",
+          abiHowBody: "تتجمّع درجات سماتك الاثنتي عشرة (كلٌّ من 0 إلى 5) في ثلاث عائلات، ثم في مؤشّرٍ واحد من 0 إلى 100 — بأوزان: الموقع 40٪، البنية 33٪، التراكم 27٪، لأن الموقع القابل للدفاع أثمن من أي محرّك بمفرده. الفئات: المخيّم الأساسي (دون 30) · الصعود (30) · المنافِس (50) · الصاعد (70) · القمّة (85+). الارتفاع يخبرك أين تقف؛ ومؤشّر ALI يخبرك بمدى تمسّكك بموقعك.",
           radarHint: "مرّر المؤشّر على أي نقطة لرؤية سمتها ودرجتها. كلّما ابتعدت النقطة عن المركز كانت تلك السمة أقوى.",
-          familyIntro: "تنتظم سماتك الاثنتا عشرة في ثلاث عائلات. متوسّط كل عائلة يغذّي مؤشّر ABI، والحُكم أدناه يُحدَّد بذلك المتوسّط — قوّة عند 4.0+، قيد التطوّر من 2.5، وقيدٌ مُلزِم دون ذلك. وفي العائلة قيد التطوّر، تُسمّى السمة الأضعف كنقطة البداية.",
+          familyIntro: "تنتظم سماتك الاثنتا عشرة في ثلاث عائلات. متوسّط كل عائلة يغذّي مؤشّر ALI، والحُكم أدناه يُحدَّد بذلك المتوسّط — قوّة عند 4.0+، قيد التطوّر من 2.5، وقيدٌ مُلزِم دون ذلك. وفي العائلة قيد التطوّر، تُسمّى السمة الأضعف كنقطة البداية.",
           familyPositionWhat: "الموقع (A1–A4) — مدى قابلية موقعك في السوق للدفاع: التحكّم بالعُقدة، جذب السوق، الانتشار، رأس المال.",
           familyArchitectureWhat: "البنية (A5–A8) — هل أنت طبقةٌ يبني عليها الآخرون: آليّة المركز، التوزيع، المنظومة، عمق الحساب.",
           familyCompoundingWhat: "التراكم (A9–A12) — هل تنمو الميزة من تلقاء نفسها: الاقتصاد المتكرّر، حلقات التعلّم، التوسّع الجانبي، السردية.",
@@ -660,7 +671,7 @@ export const I18N: Record<Lang, Strings> = {
             intro: "أقرب أشكالك في مكتبة الحالات المكوّنة من ٩٠ شركة، بحسب المسافة عبر السمات الاثنتَي عشرة. الشكل ليس قدَرًا — بل هو النظرة الخارجيّة.",
             nearestSuccess: "أقرب نجاح — ادرس كيف بنى الطبقة ودافع عنها",
             nearestCaution: "أقرب حالة تحذيريّة — الخطأ الذي يميل شكلك إليه",
-            distance: "المسافة", alt: "الارتفاع", abi: "ABI", route: "المسار",
+            distance: "المسافة", alt: "الارتفاع", abi: "ALI", route: "المسار",
             seeAll: "اطّلع على مكتبة الحالات كاملةً ←",
             distanceExplain: "المسافة هي مجموع الفجوة عبر درجاتك الاثنتَي عشرة (٠–٥) — اجمع كم يبتعد كلّ سمةٍ عن نظيرتها. الصفر يعني شكلًا مطابقًا؛ و٦٠ هو النقيض. كلّما قلّ الرقم، تشابهت بطاقتا الدرجات أكثر.",
             distanceMax: "من ٦٠",
@@ -669,6 +680,7 @@ export const I18N: Record<Lang, Strings> = {
             studyDecisive: "اللحظة الحاسمة",
             studyVerdict: "حُكم الإطار",
             studyScorecard: "بطاقة السمات الاثنتَي عشرة مقابل درجاتك",
+            studyScorecardSolo: "بطاقة السمات الاثنتَي عشرة",
             studyThisCompany: "هذه الشركة",
             studyYou: "أنت",
             studyClose: "إغلاق",
@@ -709,6 +721,12 @@ export const I18N: Record<Lang, Strings> = {
         disclaimer: "الأرقام المالية والدرجات تقديرات إرشادية للتوضيح، تماشيًا مع معيار الإطار نفسه القائم على الحُكم الخبير بانتظار التحقّق المُقاس.",
         bindingConstraints: "القيود المُلزِمة", theEngine: "المحرّك",
         altitudeStat: "الارتفاع", routeStat: "المسار", marketCapStat: "القيمة السوقية التقديرية", revenueStat: "الإيراد التقديري",
+        caseStudies: "دراسات الحالة",
+        caseStudiesSub: "تسعون شركةً شُخِّصت وفق المعيار مقابل الإطار — مُدرَجة ومغامِرة، ناجحة وتحذيريّة. رشِّح حسب النتيجة أو المسار، أو ابحث بالاسم، وافتح أيّ شركة لقراءتها كاملةً: النشاط، واللحظة الحاسمة، وحُكم الإطار، وبطاقة سماتها الاثنتَي عشرة.",
+        csSearch: "ابحث باسم الشركة…",
+        csAll: "الكل", csListedSuccess: "نجاحات مُدرَجة", csListedFailure: "إخفاقات مُدرَجة",
+        csVentureSuccess: "نجاحات مغامِرة", csVentureFailure: "إخفاقات مغامِرة",
+        csAllRoutes: "كل المسارات", csCompanies: "شركة", csNoResults: "لا توجد شركات تطابق هذه المرشِّحات.", csClear: "مسح المرشِّحات",
       },
       ebook: {
         title: "ABtaker", subtitle: "ميزة الارتفاع — كُتيّب", download: "⬇ حمّل الكتاب كاملًا (PDF)", locked: "🔒 مقفل",
@@ -719,7 +737,7 @@ export const I18N: Record<Lang, Strings> = {
       dash: {
         account: "حسابك", title: "تشخيصاتي", newDiagnostic: "+ تشخيص جديد", loading: "جارٍ التحميل…",
         empty: "لم تحفظ أي تشخيص بعد.", startFirst: "ابدأ أول تشخيص لك ←",
-        view: "عرض", edit: "تعديل", delete: "حذف", altitude: "الارتفاع", index: "ABI",
+        view: "عرض", edit: "تعديل", delete: "حذف", altitude: "الارتفاع", index: "ALI",
       },
       auth: {
         join: "انضمّ إلى ABtaker", welcome: "مرحبًا بعودتك", verifyEyebrow: "تحقّق من حسابك",

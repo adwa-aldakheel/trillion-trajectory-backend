@@ -4,7 +4,7 @@ import { ConsultationForm } from "@/components/ConsultationForm";
 import { useLang } from "@/context/LangContext";
 
 // The consulting landing + booking page. CTAs on the results page route here,
-// optionally carrying a snapshot of the visitor's diagnostic (altitude / ABI /
+// optionally carrying a snapshot of the visitor's diagnostic (altitude / ALI /
 // route) so the consultant has context and the form is pre-framed.
 interface ConsultNavState {
   diagnosticContext?: string;

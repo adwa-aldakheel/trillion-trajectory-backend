@@ -24,7 +24,7 @@ describe("computeAltitude", () => {
 });
 
 describe("computeDiagnosis", () => {
-  it("matches the reference ABI for the default scores", () => {
+  it("matches the reference ALI for the default scores", () => {
     // Weighted blend of the shipped default scorecard.
     expect(computeDiagnosis(DEFAULT_SCORES, 3).tti.score).toBe(56);
   });

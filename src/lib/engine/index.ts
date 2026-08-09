@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 // The scoring engine — pure functions, no UI. Given a company's
 // locator answers and 0-5 attribute scores, it computes the altitude,
-// the ABtaker Index, the route, gates, flags, and the radar
+// the Altitude Index, the route, gates, flags, and the radar
 // geometry. Kept framework-free so it is trivial to test (see engine.test.ts).
 // ─────────────────────────────────────────────────────────────
 

@@ -288,7 +288,7 @@ function ChapterVisual({
             {c.routeStats.map((rr) => (
               <div key={rr.route} className="rounded-xl border border-sand bg-white p-[18px]" style={{ borderTop: `4px solid ${rr.color}` }}>
                 <div className="mb-2.5 text-[13px] font-bold" style={{ color: rr.color }}>{rr.route}</div>
-                <div className="mb-1 text-xs text-mud">{rr.members} · ABI {rr.tti}</div>
+                <div className="mb-1 text-xs text-mud">{rr.members} · ALI {rr.tti}</div>
                 <div className="mb-1 text-xs text-mud">{rr.cap} · {rr.multiple}</div>
                 <div className="mt-2 text-xs text-stone">{rr.signature}</div>
               </div>
