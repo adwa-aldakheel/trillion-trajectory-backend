@@ -145,6 +145,14 @@ export function HomePage() {
                         <span className="text-[14px] font-semibold text-ink">{a.name}</span>
                       </div>
                       <p className="text-[12.5px] leading-[1.5] text-mud">{a.def}</p>
+                      {a.example && (
+                        <p
+                          className="mt-2 text-[11.5px] italic leading-[1.45] text-stone"
+                          style={{ borderInlineStart: `2px solid ${color}`, paddingInlineStart: 8 }}
+                        >
+                          {a.example}
+                        </p>
+                      )}
                     </div>
                   ))}
                 </div>
