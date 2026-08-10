@@ -44,4 +44,66 @@ input[type="range"] {
   .no-print {
     display: none !important;
   }
+
+  /* Top/bottom margins come from @page (so they repeat on every page); the
+     left/right insets come from the report's own horizontal padding (which
+     also repeats on every page). This combo gives consistent margins all
+     round without fragile fixed-position tricks. */
+  @page {
+    size: A4;
+    margin: 15mm 0 15mm;
+  }
+
+  /* Force the whole app chrome white. We deliberately do NOT set
+     print-color-adjust on `*` — doing so makes dark ancestor backgrounds
+     paint the page black. Colour accuracy is scoped to the report below. */
+  html,
+  body,
+  #root {
+    height: auto !important;
+    background: #fff !important;
+  }
+
+  /* Neutralise the app's full-height flex layout in print. Left as-is it
+     stretches <main> to fill the viewport, adding trailing whitespace that
+     spills onto a blank final page. */
+  #root > div {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  main {
+    display: block !important;
+    flex: 0 1 auto !important;
+  }
+
+  /* ── The exported report (see ReportDocument.tsx) ── */
+  .report {
+    display: block !important;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 14mm;
+    margin: 0;
+    background: #fff;
+    color: #010126;
+    font-size: 12px;
+  }
+  .report,
+  .report * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Keep small units intact across page breaks; let large sections flow. */
+  .break-avoid {
+    break-inside: avoid;
+  }
+  .report h1,
+  .report h2 {
+    break-after: avoid;
+  }
+  .report-hero,
+  .report-masthead {
+    break-inside: avoid;
+  }
 }

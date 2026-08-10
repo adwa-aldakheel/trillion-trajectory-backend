@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Radar } from "@/components/Radar";
 import { useDiagnostic } from "@/context/DiagnosticContext";
+import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LangContext";
+import { ReportDocument, type ReportData } from "./ReportDocument";
 import { useContent } from "@/lib/i18n/useContent";
 import {
   computeAltitude, computeDiagnosis, diagnosisSentence,
@@ -38,7 +40,8 @@ const one = (x: number): string => x.toFixed(1);
 
 export function ResultsPage() {
   const d = useDiagnostic();
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const { user } = useAuth();
   const r = t.ui.results;
   const v = r.v2;
   const c = useContent();
@@ -121,8 +124,68 @@ export function ResultsPage() {
 
   const routeCards: RoutePlayId[] = ["A", "B", "C"];
 
+  // ── The exported PDF report (print-only, curated marketing document) ──
+  const dateStr = new Date().toLocaleDateString(lang === "ar" ? "ar" : "en-US", {
+    year: "numeric", month: "long", day: "numeric",
+  });
+  // Company: the entered name, else derive from the account email domain
+  // (adwa@falak.sa → "Falak") so the report is branded, not generic.
+  const companyFromEmail = (() => {
+    const dom = user?.email?.split("@")[1]?.split(".")[0];
+    return dom ? dom.charAt(0).toUpperCase() + dom.slice(1) : "";
+  })();
+  const reportCompany = d.companyName?.trim() || companyFromEmail || t.ui.report.untitledCompany;
+
+  const bp = v.blueprint;
+  const blueprint: ReportData["blueprint"] = [
+    { title: bp.s1, body: `${bp.standAt} L${altitude.level} · ${altitude.name} ${bp.index} ${diagnosis.tti.score}/100 — ${diagnosis.tti.tier}. ${bp.diagRoute}: ${c.phrases.routeLabel[diagnosis.route.key]}. ${bp.chosenRoute}: ${studio.play.label} — ${bp.status} ${statusText}.` },
+    { title: bp.s2, body: industry
+        ? `${bp.inIndustry} ${industry.name}${bp.topValue}: ${industry.topLayer}. ${bp.leadersMax} ${attrName(industry.leaderAttrs[0])} ${bp.and} ${attrName(industry.leaderAttrs[1])}. ${bp.youScore} ${d.scores[industry.leaderAttrs[0]]}/5 ${bp.and} ${d.scores[industry.leaderAttrs[1]]}/5 ${bp.gapHere}`
+        : v.ceiling.intro },
+    { title: bp.s3, body: shadows.success
+        ? `${bp.nearestShape} ${shadows.success.entry.name} — ${shadows.success.entry.thesis.replace(/\.\s*$/, "")}. ${bp.shapeSuccess} ${bp.shapeNote}`
+        : "" },
+    { title: bp.s4, body: ceiling
+        ? `${bp.ceilOwn}: ${money(ceiling.ownedCeilingB)}. ${bp.ceilCond}: ${money(ceiling.conditionalCeilingB)} — ${money(ceiling.routeGapB)} ${bp.ceilGap}. ${verdictView ? `${bp.ceilVerdict}: ${verdictView.word}.` : v.ceiling.verdictPrompt}`
+        : v.ceiling.industryPh },
+    { title: bp.s6, body: `${bp.flagsBubble}: ${diagnosis.bubbleFlag ? bp.raised : bp.clear}  ·  ${bp.flagsDecay}: ${diagnosis.decayWatch ? bp.raised : bp.clear}  ·  ${bp.flagsRoute}: ${studio.activated ? bp.clear : statusText}` },
+  ].filter((cell) => cell.body);
+
+  const reportData: ReportData = {
+    brand: t.brand,
+    rp: t.ui.report,
+    r,
+    familyLabel: c.familyLabel,
+    attrMeta: c.attrMeta,
+    scores: d.scores,
+    userName: user?.name?.trim() || null,
+    companyName: reportCompany,
+    dateStr,
+    diagSentence: diagnosisSentence(altitude, diagnosis, c),
+    altitudeLabel: `L${altitude.level} · ${altitude.name}`,
+    routeLabel: diagnosis.route.label,
+    routeColor: diagnosis.route.color,
+    ceilingText: ceiling ? money(ceiling.ownedCeilingB) : "—",
+    tier: diagnosis.tti.tier,
+    ali: diagnosis.tti.score,
+    diagnosis,
+    narratives,
+    matched: matched.map((m) => ({ name: m.name, routeLabel: m.routeLabel, blurb: m.blurb, color: m.color })),
+    blueprintTitle: bp.title,
+    blueprintIntro: bp.intro,
+    blueprint,
+    movesTitle: bp.s5.replace(/^\s*\d+\s*·\s*/, ""),
+    moves: diagnosis.weakest.map((w) => ({ code: w.code, name: attrName(w.code), move: c.routeMoves[w.code] })),
+    prioritiesTitle: r.priorities,
+    priorities: prio,
+    nextMoveTitle: r.nextMove,
+    nextMoveText: nextMove(diagnosis, c),
+  };
+
   return (
-    <div className="mx-auto w-full max-w-content px-5 py-10 sm:px-10">
+    <>
+      <ReportDocument data={reportData} />
+      <div className="mx-auto w-full max-w-content px-5 py-10 sm:px-10 print:hidden">
       <div className="mb-6 rounded-[18px] bg-ink px-9 py-8">
         <span className="mb-4 inline-block rounded-full bg-gold px-3.5 py-[5px] text-xs font-bold text-ink">
           {diagnosis.tti.tier} · ALI {diagnosis.tti.score}/100
@@ -647,7 +710,8 @@ export function ResultsPage() {
         </button>
         <div className="mt-3 text-xs text-stone">{r.ctaBottomNote}</div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
 

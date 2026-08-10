@@ -163,6 +163,16 @@ interface UI {
     sourceCol: string; contextCol: string; statusCol: string;
     mailto: string;
   };
+  // The exported PDF report — a branded marketing document.
+  report: {
+    title: string; tagline: string;
+    preparedFor: string; forCompany: string;
+    execSummary: string; snapshot: string; scorecard: string; scorecardSub: string;
+    nearest: string; nearestSub: string;
+    cta: string; ctaAction: string;
+    lovePrefix: string; on: string; site: string;
+    untitledCompany: string; anonymous: string; page: string;
+  };
   lib: {
     toolLibrary: string; toolLibrarySub: string; caseLibrary: string; caseLibrarySub: string;
     trillionClub: string; watchlist: string; readFull: string; back: string;
@@ -416,6 +426,26 @@ export const I18N: Record<Lang, Strings> = {
             reviewNote: "Review quarterly, beside the decay monitor.",
           },
         },
+      },
+      report: {
+        title: "Altitude Diagnostic Report",
+        tagline: "The Altitude Diagnostics Suite from abtaker.com",
+        preparedFor: "Prepared for",
+        forCompany: "For",
+        execSummary: "The diagnosis",
+        snapshot: "Your snapshot",
+        scorecard: "The 12-attribute scorecard",
+        scorecardSub: "Twelve attributes in three families, each scored 0 (weak) to 5 (strong).",
+        nearest: "Companies you are shaped like",
+        nearestSub: "The nearest diagnosed companies to your current architecture.",
+        cta: "Request your consultation with an Altitude Framework Professional via abtaker.com to begin your business-engineer ascent.",
+        ctaAction: "Request your consultation → abtaker.com",
+        lovePrefix: "Diagnosed with strategic love for",
+        on: "on",
+        site: "abtaker.com",
+        untitledCompany: "your company",
+        anonymous: "—",
+        page: "Page",
       },
       lib: {
         toolLibrary: "Tool library", toolLibrarySub: "Five instruments, diagnose → insight → roadmap.",
@@ -753,6 +783,26 @@ export const I18N: Record<Lang, Strings> = {
             reviewNote: "راجِعه فصليًّا، إلى جانب مِرقاب التآكل.",
           },
         },
+      },
+      report: {
+        title: "تقرير تشخيص الارتفاع",
+        tagline: "مجموعة تشخيص الارتفاع من abtaker.com",
+        preparedFor: "أُعِدَّ لـ",
+        forCompany: "لصالح",
+        execSummary: "التشخيص",
+        snapshot: "لمحتك السريعة",
+        scorecard: "بطاقة السمات الاثنتَي عشرة",
+        scorecardSub: "اثنتا عشرة سمة في ثلاث عائلات، تُقيَّم كلٌّ منها من 0 (ضعيف) إلى 5 (قوي).",
+        nearest: "شركاتٌ تُشبِه شكلك",
+        nearestSub: "أقرب الشركات المُشخَّصة إلى بِنية عملك الحالية.",
+        cta: "اطلب استشارتك مع محترفٍ في إطار الارتفاع عبر abtaker.com لتبدأ صعودك في هندسة الأعمال.",
+        ctaAction: "اطلب استشارتك ← abtaker.com",
+        lovePrefix: "شُخِّص بحبٍّ استراتيجيّ لصالح",
+        on: "في",
+        site: "abtaker.com",
+        untitledCompany: "شركتك",
+        anonymous: "—",
+        page: "صفحة",
       },
       lib: {
         toolLibrary: "مكتبة الأدوات", toolLibrarySub: "خمس أدوات: تشخيص ← رؤية ← خارطة طريق.",
